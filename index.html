@@ -1,258 +1,189 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GrantStack Radar — Stack every grant, tax credit & ESG budget on one project</title>
-<meta name="description" content="Live-verified global grants, tax credits and corporate ESG mandatory-spend programs across 8 high-value industries, plus an MCP server and JSON API for AI agents.">
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GrantStack Radar｜台美跨國高補助 AI 疊加平台（100% AI Agents 軍團運作）</title>
+<meta name="description" content="台灣 × 美國黃金 6 大賽道：政府補助 × 稅收抵免 × 聯邦／州級激勵一鍵疊加。100% AI Agents 軍團 24/7 全自動運作，零人工。">
 <style>
-:root{--bg:#0b1020;--card:#121a33;--ink:#e8ecf8;--mut:#9aa6c7;--acc:#5eead4;--acc2:#a78bfa;--warn:#fbbf24}
-*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-a{color:var(--acc)}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{padding:18px 0;border-bottom:1px solid #1e2748}header .wrap{display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;letter-spacing:.3px}.logo span{color:var(--acc)}nav a{margin-left:18px;color:var(--mut);text-decoration:none}
-.hero{padding:64px 0 32px}.hero h1{font-size:44px;line-height:1.1;margin:0 0 16px}.hero p{color:var(--mut);font-size:19px;max-width:760px}
-.badge{display:inline-block;background:#1b2550;color:var(--acc);border-radius:99px;padding:4px 12px;font-size:13px;margin-bottom:14px}
-.btn{display:inline-block;background:var(--acc);color:#04201b;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;margin:8px 10px 0 0}
-.btn.alt{background:transparent;color:var(--ink);border:1px solid #33407a}
-section{padding:40px 0}h2{font-size:30px;margin:0 0 8px}.sub{color:var(--mut);margin:0 0 22px}
-.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.card{background:var(--card);border:1px solid #1e2748;border-radius:14px;padding:18px}.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:14px}
-.layer b{color:var(--acc2)}.num{font-size:28px;font-weight:800;color:var(--acc)}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid #1e2748;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}
-.tbl{overflow-x:auto;background:var(--card);border-radius:14px;border:1px solid #1e2748}
-.price .amt{font-size:34px;font-weight:800}.price ul{padding-left:18px;color:var(--mut);font-size:14px}.price.hot{border-color:var(--acc)}
-.note{border-left:4px solid var(--warn);background:#1d1a0f;padding:14px 16px;border-radius:8px;color:#f5e7c0;font-size:14px}
-pre{white-space:pre-wrap;word-break:break-word;background:#060a16;border:1px solid #1e2748;border-radius:10px;padding:14px;overflow-x:auto;font-size:13px;color:#cfe}
-footer{padding:30px 0;color:var(--mut);font-size:13px;border-top:1px solid #1e2748;margin-top:30px}
+:root{--bg:#0a0f1e;--card:#111933;--card2:#0d1530;--ink:#eef1fa;--mut:#9aa6c7;--acc:#e8c37a;--acc2:#5eead4;--line:#1f2a4d;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--acc2)}.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+header{padding:16px 0;border-bottom:1px solid var(--line)}header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;letter-spacing:.3px;font-size:19px}.logo span{color:var(--acc)}nav{display:flex;flex-wrap:wrap;gap:14px}nav a{color:var(--mut);text-decoration:none;font-size:14px}
+.hero{padding:44px 0 18px}.hero h1{font-size:40px;line-height:1.18;margin:0 0 12px}.hero h1 em{font-style:normal;color:var(--acc)}.hero p{color:var(--mut);font-size:18px;max-width:860px;margin:0 0 6px}
+.badge{display:inline-block;border:1px solid #6b5a2e;color:var(--acc);border-radius:99px;padding:4px 12px;font-size:13px;margin:0 6px 12px 0}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:22px 0 6px}
+.pbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:14px 12px;text-align:left;cursor:pointer;font:inherit;font-weight:700;font-size:15px;line-height:1.35}
+.pbtn small{display:block;color:var(--mut);font-weight:400;font-size:12px;margin-top:6px}.pbtn:hover,.pbtn.on{border-color:var(--acc);background:#1a2140}
+.pbtn .no{color:var(--acc);font-size:12px;display:block;margin-bottom:4px}
+section{padding:34px 0}h2{font-size:28px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 20px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g5{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:14px}
+.big{font-size:30px;font-weight:800;color:var(--acc);line-height:1.2}.big small{font-size:14px;color:var(--mut);font-weight:400}
+.prog{border-top:1px solid var(--line);padding:10px 0;font-size:14px}.prog:first-of-type{border-top:0}.prog b{display:block}.prog .m{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:11px;border-radius:6px;padding:1px 7px;margin-right:6px;background:#1b2550;color:var(--acc2)}.tag.tw{background:#2a2140;color:#f0a6ff}
+.wave h3{font-size:15px;color:var(--acc)}.wave .w{font-size:13px;border-top:1px dashed var(--line);padding:6px 0;color:var(--ink)}.wave .w span{color:var(--mut)}
+.vault{position:relative;overflow:hidden}.vault .blur{filter:blur(5px);user-select:none;color:var(--mut);font-size:14px}
+.vault .lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(10,15,30,.55);padding:16px}
+.lock b{color:var(--acc);font-size:18px}.btn{display:inline-block;background:var(--acc);color:#1d1606;font-weight:800;padding:11px 18px;border-radius:10px;text-decoration:none;margin-top:10px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid #3a4780}
+.price .amt{font-size:30px;font-weight:800;color:var(--acc)}.price ul{padding-left:18px;color:var(--mut);font-size:14px;margin:10px 0 0}.price.hot{border-color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}
+.tbl{overflow-x:auto;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+.agent .n{font-size:12px;color:var(--acc)}.zero{font-size:56px;font-weight:900;color:var(--acc);line-height:1}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.flow .card{border-left:4px solid var(--acc)}
+.calc input[type=range]{width:100%}.calc input[type=number]{background:#060a16;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px;width:100%;font:inherit}
+.note{border-left:4px solid var(--warn);background:#1d1a0f;padding:12px 14px;border-radius:8px;color:#f5e7c0;font-size:13px}
+.fine{color:var(--mut);font-size:12px;margin-top:8px}
+footer{padding:28px 0;color:var(--mut);font-size:13px;border-top:1px solid var(--line);margin-top:24px}
+@media(max-width:600px){.hero h1{font-size:30px}.zero{font-size:44px}}
 </style></head><body>
-<header><div class="wrap"><div class="logo">GrantStack<span>Radar</span></div>
-<nav><a href="#poc">Live POC</a><a href="#stack">Stacking Engine</a><a href="#data">Live data</a><a href="#agents">For AI agents</a><a href="llms.txt">llms.txt</a><a href="#pricing">Pricing</a><!-- CHECKOUT-SWAP:POLAR_CHECKOUT_URL - replace href with the Polar/Gumroad checkout URL for the Full product --><a class="navbtn" href="#early-access">Full DB + MCP $99</a></nav></div></header>
+<header><div class="wrap"><div class="logo">GrantStack<span>Radar</span> <small style="color:var(--mut);font-weight:400;font-size:13px">台 × 美</small></div>
+<nav><a href="#poc">Live POC</a><a href="#legion">AI Agents 軍團</a><a href="#pricing">尊榮定價</a><a href="#flywheel">獨角獸飛輪</a><a href="#vs">競品對照</a></nav></div></header>
 
-<div class="wrap hero tight">
-<div class="badge">55 programs live-verified on 2026-11-27 · 8 industries · TW / US / EU / SG / HK / JP / UK / AU / UAE</div>
-<h1>Stack every grant, tax credit &amp; ESG budget on <span style="color:var(--acc)">one project</span>.</h1>
-<p>Click your industry: see verified funding, what you can apply for in 2026, and when the money is estimated to land in 2027–2028. No typing.</p>
+<div class="wrap hero">
+<span class="badge">只做 台灣 × 美國</span><span class="badge">黃金 6 大賽道</span><span class="badge">100% AI Agents 軍團・0 名員工</span>
+<h1>台美跨國高補助 AI 疊加平台<br><em>一個專案，台美兩國的補助與稅抵免一起拿</em></h1>
+<p>政府補助 × 稅收抵免 × 聯邦／州級激勵，一次幫你疊加規劃。整個平台由 AI Agents 軍團 24/7 全自動運作：政策監控、合規審查、申請書生成、獲客分發到資本對接，零人工。</p>
+<p style="font-size:15px">選一個賽道就能看結果，不用打字：</p>
+<div class="presets" id="presets"></div>
 </div>
 
-<!-- ===== GS-POC START: Interactive Live POC v2 (client-side, public 16-program sample only) ===== -->
-<style>
-.hero.tight{padding:26px 0 8px}.hero.tight h1{font-size:34px;margin:6px 0 6px}.hero.tight p{font-size:16.5px;margin:0}.hero.tight .badge{margin-bottom:4px}
-header .navbtn{background:var(--acc);color:#04201b!important;font-weight:700;border-radius:8px;padding:6px 10px}
-#poc{padding:12px 0 30px}#poc .pocbox{background:linear-gradient(180deg,#121a33,#0f1630);border:1px solid #2a3770;border-radius:18px;padding:18px}
-#poc h2{font-size:22px;margin:0 0 4px}#poc h2 span{color:var(--acc)}
-.ind8{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 12px}@media(max-width:900px){.ind8{grid-template-columns:repeat(2,1fr)}}
-.ind8 button{background:#0a0f20;color:var(--ink);border:1px solid #33407a;border-radius:12px;padding:12px 10px;font-size:14.5px;font-weight:650;cursor:pointer;text-align:left;transition:.12s}
-.ind8 button:hover{border-color:var(--acc);transform:translateY(-1px)}.ind8 button.on{border-color:var(--acc);background:#0f2a2a;color:var(--acc)}
-.poc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}#poc-out{min-width:0}@media(max-width:900px){.poc-grid{grid-template-columns:1fr}}
-details.adv{background:#0a0f20;border:1px solid #1e2748;border-radius:12px;padding:10px}details.adv summary{cursor:pointer;color:var(--mut);font-size:13px}
-#poc textarea{width:100%;min-height:84px;background:#070b18;color:var(--ink);border:1px solid #2a3770;border-radius:10px;padding:8px;font:inherit;font-size:13px;resize:vertical}
-.poc-lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:10px 0 5px}
-.chips{display:flex;flex-wrap:wrap;gap:5px}.chips label{display:inline-flex;align-items:center;gap:5px;background:#070b18;border:1px solid #2a3770;border-radius:8px;padding:4px 8px;font-size:12.5px;cursor:pointer}
-.chips input,.toggles input{accent-color:#5eead4}.chips label:has(input:checked){border-color:var(--acc);background:#0f2a2a}
-.toggles{display:flex;flex-direction:column;gap:6px;font-size:13px;margin-top:8px}
-#poc-run{border:0;cursor:pointer;font-size:15px;margin-top:10px;width:100%}
-.cash{background:linear-gradient(135deg,#0f2a2a,#14204a);border:1px solid #5eead4;border-radius:16px;padding:16px}
-.cash .lbl{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#a7f3e6}.cash .big{font-size:40px;font-weight:850;line-height:1.1;color:#fff}.cash .big small{font-size:16px;color:#a7f3e6;font-weight:600}
-.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}@media(max-width:640px){.tl{grid-template-columns:1fr}}
-.tl div{background:rgba(6,10,22,.55);border:1px solid #2a3770;border-radius:12px;padding:10px}.tl b{display:block;font-size:22px;color:var(--acc)}.tl h5{margin:0 0 2px;font-size:13px;color:#fff}.tl small{color:var(--mut);font-size:11.5px;display:block}
-.fine{color:var(--mut);font-size:11.5px;margin-top:8px}
-.plist{margin-top:12px;background:#0a0f20;border:1px solid #1e2748;border-radius:12px;overflow-x:auto}
-.plist table{font-size:12.5px;min-width:760px}.plist td:first-child{min-width:230px}.plist th{font-size:11px;text-transform:uppercase;letter-spacing:.4px}.plist td a{font-weight:600}.lay{display:inline-block;background:#1b2550;color:var(--acc2);border-radius:6px;padding:0 6px;font-weight:700;margin-right:4px}
-.tag{display:inline-block;font-size:10.5px;border-radius:6px;padding:1px 6px;margin-top:3px;background:#1b2550;color:#c9d3f5}.tag.pitch{background:#3a2a0b;color:#fbd38d}
-.pay{color:#a7f3e6;font-weight:700;white-space:nowrap}
-.vault{position:relative;margin-top:14px;border:1px solid #a78bfa;border-radius:16px;overflow:hidden;background:#120f2a}
-.vault .blur{position:absolute;inset:0;overflow:hidden;filter:blur(5px);opacity:.45;padding:16px;font-size:13px;user-select:none;pointer-events:none}
-.vault .over{position:relative;display:flex;flex-direction:column;justify-content:center;padding:16px 18px;background:linear-gradient(180deg,rgba(18,15,42,.65),rgba(18,15,42,.95))}
-.vault ul{list-style:none;padding:0;margin:0 0 10px}.vault li{margin:4px 0;font-size:14px;font-weight:600}
-.vault .cta{background:#0b1020;border:1px solid #5eead4;border-radius:12px;padding:12px}.vault .cta .btn{margin:6px 0 4px}.vault .cta p{margin:2px 0;font-size:12.5px;color:#cbd5f5}
-.vault .sec{font-size:13px;margin-top:6px}
-@media(max-width:640px){header nav a:not(.navbtn){display:none}.vault .blur{display:none}.cash .big{font-size:30px}}
-.empty{color:var(--mut);font-size:13px}
-</style>
-<section id="poc"><div class="wrap"><div class="pocbox">
-<h2>Live POC: <span>pick your industry, get your money map</span></h2>
-<div class="ind8" id="poc-presets">
-<button type="button" data-p="0" data-key="circular_economy_esg">♻️ Circular Economy &amp; ESG</button>
-<button type="button" data-p="1" data-key="us_manufacturing_infra">🏭 US Manufacturing &amp; Infra</button>
-<button type="button" data-p="2" data-key="ai_semis_deeptech">🤖 AI Compute &amp; Semiconductors</button>
-<button type="button" data-p="3" data-key="energy_grid_storage">⚡ Energy, Grid &amp; Storage</button>
-<button type="button" data-p="4" data-key="biotech_precision_med">🧬 Biotech &amp; Precision Med</button>
-<button type="button" data-p="5" data-key="defense_aerospace_dualuse">🛡️ Defense &amp; Dual-Use</button>
-<button type="button" data-p="6" data-key="fintech_quant_green_finance">📈 Quant FinTech &amp; Green Finance</button>
-<button type="button" data-p="7" data-key="quantum_robotics_minerals">⚛️ Quantum, Robotics &amp; Minerals</button>
-</div>
-<div class="poc-grid">
-<div>
-<details class="adv" id="poc-adv"><summary>Customize project, industries, regions & filters (optional)</summary>
-<div class="poc-lbl">Project name / description</div>
-<textarea id="poc-desc" placeholder="Describe your project"></textarea>
-<div class="poc-lbl">Industries</div><div class="chips" id="poc-ind"></div>
-<div class="poc-lbl">Target regions</div><div class="chips" id="poc-reg"></div>
-<div class="toggles"><label><input type="checkbox" id="poc-zero"> Only 0% co-funding / non-dilutive</label><label><input type="checkbox" id="poc-nopitch"> No live pitch required</label></div>
-<button class="btn" id="poc-run" type="button">Run Live Stacking POC →</button>
-</details>
-<p class="empty" id="poc-proj" style="margin-top:10px"></p>
-</div>
-<div id="poc-out" aria-live="polite"><p class="empty">Loading live preview…</p></div>
-</div>
-</div></div></section>
-<script type="application/json" id="gs-fallback">{"programs":[{"id":"eu-if26-nzt","name":"EU Innovation Fund 2026 Net-Zero Technologies Call (IF26 NZT)","category":"circular_esg","funding_type":"government_grant","jurisdiction":"European Union (EU/EEA)","region":"EU","amount_usd_or_local":"EUR 3.3 billion call budget; topics: large-scale (CAPEX >EUR100M), small/medium (EUR2.5-100M), clean-tech manufacturing & critical raw materials (>EUR2.5M), pilots (>EUR2.5M)","amount_ceiling_usd_est":null,"deadline_or_window":"Planned opening 2026-12-03; planned closure April 2027 (exact day in call text on Funding & Tenders Portal)","deadline_iso":"2027-04-30","opens_iso":"2026-12-03","status_as_of_2026_11_27":"announced_opening_2026-12-03","co_funding_ratio":"Grant covers part of relevant costs; client funds remainder (rate per call text)","requires_live_pitch":false,"stacking_layer":"C","cost_basis":"capex_opex_relevant_costs","entity_location_required":["EU","EEA"],"official_url":"https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-nzt-call_en","source_verified_date":"2026-11-27"},{"id":"frontier-cdr-offtake","name":"Frontier Carbon Removal Offtakes, Prepurchases & R&D Grants","category":"circular_esg","funding_type":"procurement_offtake","jurisdiction":"Global","region":"GLOBAL","amount_usd_or_local":"Frontier RFP anticipates 'several hundreds of millions of dollars in offtakes'; multi-year pay-on-delivery agreements","amount_ceiling_usd_est":null,"deadline_or_window":"Rolling: offtakes reviewed/purchased on a regular rolling basis; 2026 prepurchases & R&D grants reviewed on rolling basis","deadline_iso":null,"opens_iso":null,"status_as_of_2026_11_27":"open_rolling","co_funding_ratio":"0% (buyer pays per delivered ton; revenue, not cost-share)","requires_live_pitch":false,"stacking_layer":"D","cost_basis":"revenue_offtake","entity_location_required":["GLOBAL"],"official_url":"https://frontierclimate.com/apply/offtake","source_verified_date":"2026-11-27"},{"id":"az-qualified-facility-credit","name":"Arizona Qualified Facility Tax Credit","category":"us_manufacturing_infra","funding_type":"tax_credit","jurisdiction":"United States - Arizona","region":"US","amount_usd_or_local":"Refundable credit = lesser of 10% of qualifying capital investment, USD 20k per net new job (USD 30k if investment > USD 2B), or USD 30M per taxpayer per year. Statewide cap USD 125M/yr; 2026: USD 55.1M preapproved, USD 69.9M remaining as of 2026-06-30.","amount_ceiling_usd_est":30000000,"deadline_or_window":"Rolling, first-come first-served; no preapproval after 2030-12-31","deadline_iso":"2030-12-31","opens_iso":null,"status_as_of_2026_11_27":"open_rolling","co_funding_ratio":"Post-capex refundable tax credit (client funds capex first)","requires_live_pitch":false,"stacking_layer":"B","cost_basis":"state_capex_jobs","entity_location_required":["US-AZ"],"official_url":"https://www.azcommerce.com/incentives/qualified-facility-tax-credit/","source_verified_date":"2026-11-27"},{"id":"us-irc-45x","name":"US 45X Advanced Manufacturing Production Credit (post-OBBBA)","category":"us_manufacturing_infra","funding_type":"tax_credit","jurisdiction":"United States (federal)","region":"US","amount_usd_or_local":"Per-unit credit for eligible components. Full rates for 2026 sales; solar/battery/inverter phase down 75% (2030), 50% (2031), 25% (2032); critical minerals full through 2030 then phase down to 2033; wind components only if sold by 2027-12-31.","amount_ceiling_usd_est":null,"deadline_or_window":"Claimed annually (Form 7207); component-specific phase-outs 2027-2033","deadline_iso":null,"opens_iso":null,"status_as_of_2026_11_27":"active_statutory","co_funding_ratio":"Post-production tax credit (transferable for cash)","requires_live_pitch":false,"stacking_layer":"B","cost_basis":"federal_production_credit","entity_location_required":["US"],"official_url":"https://www.irs.gov/credits-deductions/advanced-manufacturing-production-credit","source_verified_date":"2026-11-27"},{"id":"nedo-dtsu-international","name":"NEDO Deep-Tech Startup Fund / International Joint R&D (Eureka Globalstars Japan 2026)","category":"ai_semis_deeptech","funding_type":"government_grant","jurisdiction":"Japan (+15 partner countries incl. Singapore, UK, Germany, France, Canada, Korea)","region":"JP","amount_usd_or_local":"Up to JPY 100 million per project; subsidy \u003c= 2/3 of eligible costs; 2-3 years","amount_ceiling_usd_est":670000,"deadline_or_window":"2026-10-07 to 2027-01-20 12:00 JST (J-Grants + Eureka SmartSimple)","deadline_iso":"2027-01-20","opens_iso":null,"status_as_of_2026_11_27":"open","co_funding_ratio":"33% client match (subsidy \u003c= 2/3)","requires_live_pitch":false,"stacking_layer":"C","cost_basis":"jp_rd_grant","entity_location_required":["JP"],"official_url":"https://www.nedo.go.jp/koubo/CA2_100541.html","source_verified_date":"2026-11-27"},{"id":"tw-aplus-rd-center","name":"A+企業創新研發淬鍊計畫－企業創新研發布局推動計畫（國內研發中心）","category":"ai_semis_deeptech","funding_type":"government_grant","jurisdiction":"Taiwan","region":"TW","amount_usd_or_local":"補助款不超過新臺幣3,000萬元；補助比例≤計畫總經費50%；期程2年","amount_ceiling_usd_est":930000,"deadline_or_window":"隨到隨審，受理至115年12月31日（親送17:00前；掛號以郵戳為憑）","deadline_iso":"2026-12-31","opens_iso":null,"status_as_of_2026_11_27":"open","co_funding_ratio":"50% client match","requires_live_pitch":true,"stacking_layer":"A","cost_basis":"tw_rd_grant","entity_location_required":["TW"],"official_url":"https://service.moea.gov.tw/EE514/tw/aiip/527.html","source_verified_date":"2026-11-27"},{"id":"us-irc-48e-storage-firm","name":"US 48E Clean Electricity Investment Credit - energy storage & non-wind/solar tech","category":"energy_grid_storage","funding_type":"tax_credit","jurisdiction":"United States (federal)","region":"US","amount_usd_or_local":"Investment tax credit on qualified investment (rate per 48E incl. adders). Storage exempt from OBBBA wind/solar termination.","amount_ceiling_usd_est":null,"deadline_or_window":"Active for storage & other technologies; wind/solar beginning construction after 2026-07-04 must be placed in service by 2027-12-31","deadline_iso":null,"opens_iso":null,"status_as_of_2026_11_27":"active_statutory (wind/solar restricted)","co_funding_ratio":"Post-capex tax credit (transferable for cash)","requires_live_pitch":false,"stacking_layer":"B","cost_basis":"federal_itc","entity_location_required":["US"],"official_url":"https://www.irs.gov/instructions/i3468","source_verified_date":"2026-11-27"},{"id":"doe-grid-scaled","name":"DOE Grid SCALED - Grid Supply Chain Alternatives to Lead Energy Dominance (DE-FOA-0003641)","category":"energy_grid_storage","funding_type":"government_grant","jurisdiction":"United States (federal)","region":"US","amount_usd_or_local":"USD 237 million total; ~70 awards; cooperative agreements; cost share required","amount_ceiling_usd_est":null,"deadline_or_window":"Full applications due 2027-02-08","deadline_iso":"2027-02-08","opens_iso":null,"status_as_of_2026_11_27":"open","co_funding_ratio":"Cost share required (ratio per NOFO)","requires_live_pitch":false,"stacking_layer":"B","cost_basis":"federal_capex_grant","entity_location_required":["US"],"official_url":"https://simpler.grants.gov/opportunity/f5ae758f-11a7-4897-81c2-553821ff2270","source_verified_date":"2026-11-27"},{"id":"nih-parent-sbir-pa27100","name":"NIH/CDC/FDA Parent SBIR (R43/R44, Clinical Trial Optional) PA-27-100","category":"biotech_medtech","funding_type":"government_grant","jurisdiction":"United States (federal)","region":"US","amount_usd_or_local":"Per-award budgets per FOA (not restated on listing page fetched)","amount_ceiling_usd_est":null,"deadline_or_window":"Next due date 2027-01-05 (5pm local); standard Sep 5 / Jan 5 / Apr 5; FOA expires 2027-04-06","deadline_iso":"2027-01-05","opens_iso":null,"status_as_of_2026_11_27":"open","co_funding_ratio":"0% (100% funded)","requires_live_pitch":false,"stacking_layer":"A","cost_basis":"federal_rd_grant","entity_location_required":["US"],"official_url":"https://seed.nih.gov/small-business-funding/find-funding/sbir-sttr-funding-opportunities","source_verified_date":"2026-11-27"},{"id":"eu-cancer-mission-2027","name":"EU Cancer Mission 2027 call (HORIZON-MISS-2027-02-CANCER)","category":"biotech_medtech","funding_type":"government_grant","jurisdiction":"EU + Associated Countries","region":"EU","amount_usd_or_local":"Topic budgets per Mission work programme","amount_ceiling_usd_est":null,"deadline_or_window":"Single-stage; closes 2027-09-16 17:00 CEST","deadline_iso":"2027-09-16","opens_iso":null,"status_as_of_2026_11_27":"open_or_forthcoming","co_funding_ratio":"RIA 0% (100% of eligible costs)","requires_live_pitch":false,"stacking_layer":"C","cost_basis":"eu_rd_grant","entity_location_required":["EU","EU_ASSOCIATED"],"official_url":"https://hadea.ec.europa.eu/calls-proposals/cancer-mission-calls-2027_en","source_verified_date":"2026-11-27"},{"id":"daf-sbir-27bz-r2","name":"Department of the Air Force SBIR Specific Topics 27.BZ - Release 2 (AFWERX)","category":"defense_dualuse","funding_type":"government_grant","jurisdiction":"United States (federal)","region":"US","amount_usd_or_local":"Phase I up to USD 323,000 (\u003c=6 months); Phase II up to USD 2.1M (\u003c=24 months)","amount_ceiling_usd_est":2100000,"deadline_or_window":"Pre-release 2026-11-04; opens 2026-12-02; closes 2027-01-05 (DSIP)","deadline_iso":"2027-01-05","opens_iso":"2026-12-02","status_as_of_2026_11_27":"pre_release","co_funding_ratio":"0% (100% funded)","requires_live_pitch":false,"stacking_layer":"A","cost_basis":"federal_rd_contract","entity_location_required":["US"],"official_url":"https://afwerx.com/get-funded/","source_verified_date":"2026-11-27"},{"id":"nato-innovation-fund","name":"NATO Innovation Fund (NIF) - direct investment","category":"defense_dualuse","funding_type":"corporate_esg_fund","jurisdiction":"24 NATO Allied nations","region":"EU","amount_usd_or_local":"EUR 1 billion AUM; initial tickets EUR 3-15 million (seed to Series B) with follow-on reserves","amount_ceiling_usd_est":16200000,"deadline_or_window":"Rolling (NIF Connect form)","deadline_iso":null,"opens_iso":null,"status_as_of_2026_11_27":"open_rolling","co_funding_ratio":"Equity (no cost-share; dilutive)","requires_live_pitch":true,"stacking_layer":"D","cost_basis":"equity","entity_location_required":["NATO_NIF_24"],"official_url":"https://www.nif.fund/about/","source_verified_date":"2026-11-27"},{"id":"mas-fsti-4","name":"MAS Financial Sector Technology and Innovation Scheme (FSTI 4.0)","category":"fintech_green_finance","funding_type":"government_grant","jurisdiction":"Singapore","region":"SG","amount_usd_or_local":"Up to SGD 220 million over three years across six tracks (Centre of Excellence, Institution Project, AI Pathfinder, Infrastructure & Platform, Manpower, Hackcelerator Scale-Up Grant)","amount_ceiling_usd_est":null,"deadline_or_window":"Open (published 2026-08-31); apply via MAS FinTech Office ~3 months before project start","deadline_iso":null,"opens_iso":null,"status_as_of_2026_11_27":"open_rolling","co_funding_ratio":"Co-funding % per track (client funds remainder)","requires_live_pitch":false,"stacking_layer":"C","cost_basis":"sg_grant","entity_location_required":["SG"],"official_url":"https://www.mas.gov.sg/schemes-and-initiatives/fsti-scheme","source_verified_date":"2026-11-27"},{"id":"hkma-gsf-grant","name":"HKMA Green and Sustainable Finance Grant Scheme (incl. transition bonds/loans)","category":"fintech_green_finance","funding_type":"government_grant","jurisdiction":"Hong Kong SAR","region":"HK","amount_usd_or_local":"Bond track: up to HK$2.5M per issue (50% of eligible costs); external review subsidy up to HK$800k; bonds issued on/after 2026-04-24 must exceed HK$2.5bn","amount_ceiling_usd_est":320000,"deadline_or_window":"Extended to 2027 (refinements effective 2026-04-24)","deadline_iso":"2027-12-31","opens_iso":null,"status_as_of_2026_11_27":"open","co_funding_ratio":"50% client cost","requires_live_pitch":false,"stacking_layer":"C","cost_basis":"issuance_costs","entity_location_required":["HK","GLOBAL"],"official_url":"https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/bond-market-development/tax-concessions-and-incentive-schemes/","source_verified_date":"2026-11-27"},{"id":"rvo-techbridge-uk-quantum","name":"TechBridge UK-Netherlands Call 2026 - Quantum Technologies","category":"quantum_robotics_minerals","funding_type":"government_grant","jurisdiction":"Netherlands + United Kingdom","region":"EU","amount_usd_or_local":"NL budget EUR 1.2M; max EUR 300,000 per Dutch consortium; rates e.g. SME research 45% / development 35%","amount_ceiling_usd_est":324000,"deadline_or_window":"2026-11-02 to 2027-02-09 17:00 CET","deadline_iso":"2027-02-09","opens_iso":null,"status_as_of_2026_11_27":"open","co_funding_ratio":"55-65% client match (SME: 45% research / 35% development funded)","requires_live_pitch":false,"stacking_layer":"C","cost_basis":"eu_rd_grant","entity_location_required":["NL","UK"],"official_url":"https://english.rvo.nl/subsidies-financing/techbridge/uk-call-2026-quantum-technologies","source_verified_date":"2026-11-27"},{"id":"horizon-cl4-2027-photonics","name":"Horizon Europe CL4 Digital 2027 - Advanced integrated photonic devices (HORIZON-CL4-2027-05-DIGITALEMERGING-03)","category":"quantum_robotics_minerals","funding_type":"government_grant","jurisdiction":"EU + Associated Countries","region":"EU","amount_usd_or_local":"EUR 25 million (one topic)","amount_ceiling_usd_est":null,"deadline_or_window":"Opened 2026-11-17; deadline 2027-03-18","deadline_iso":"2027-03-18","opens_iso":null,"status_as_of_2026_11_27":"open","co_funding_ratio":"RIA 0% (100% of eligible costs)","requires_live_pitch":false,"stacking_layer":"C","cost_basis":"eu_rd_grant","entity_location_required":["EU","EU_ASSOCIATED"],"official_url":"https://hadea.ec.europa.eu/news/horizon-europe-cluster-4-digital-2027-calls-now-published-2026-10-05_en","source_verified_date":"2026-11-27"}]}</script>
-<script>
-(function(){
-"use strict";
-var TODAY="2026-11-27";
-var CATS={circular_esg:"Circular Economy & ESG",us_manufacturing_infra:"US Manufacturing & Infra",ai_semis_deeptech:"AI Compute & Semis",energy_grid_storage:"Energy, Grid & Storage",biotech_medtech:"Biotech & Precision Med",defense_dualuse:"Defense & Dual-Use",fintech_green_finance:"Quant FinTech & Green Finance",quantum_robotics_minerals:"Quantum, Robotics & Minerals"};
-var REGIONS=["US","EU","TW","SG","JP","Global"];
-var PRESETS=[
- {d:"Circular Economy & ESG: Taiwan-developed waste-plastic pyrolysis to circular light oil. First US plant (Arizona NewCo, capex + new jobs), EU licensing next, corporate climate-buyer offtake.",i:["circular_esg","us_manufacturing_infra"],r:["EU","Global","US","TW"]},
- {d:"US Manufacturing & Infra: Taiwan component maker building an Arizona advanced-manufacturing plant (capex + new US jobs) producing eligible clean-energy components.",i:["us_manufacturing_infra"],r:["US","TW"]},
- {d:"AI Compute & Semiconductors: Taiwan AI/semiconductor R&D center plus a Japan joint development project for next-gen chip and AI hardware.",i:["ai_semis_deeptech"],r:["TW","JP","US"]},
- {d:"Energy, Grid & Storage: utility-scale battery storage plus grid-modernization deployment in the US, with transferable tax credits.",i:["energy_grid_storage"],r:["US"]},
- {d:"Biotech & Precision Med: precision-oncology platform; US small-business R&D first, then an EU cancer-research consortium.",i:["biotech_medtech"],r:["US","EU"]},
- {d:"Defense & Dual-Use: dual-use autonomy/sensing startup selling to the US Air Force and raising from NATO-backed deep-tech capital.",i:["defense_dualuse"],r:["US","EU"]},
- {d:"Quant FinTech & Green Finance: tokenized green/transition bond and AI risk platform anchored in Singapore and Hong Kong.",i:["fintech_green_finance"],r:["SG","Global"]},
- {d:"Quantum, Robotics & Minerals: quantum/photonic chip consortium with Dutch-UK partners under Horizon Europe.",i:["quantum_robotics_minerals"],r:["EU"]}
-];
-var GRANT_BASES={tw_rd_grant:1,federal_rd_grant:1,federal_rd_contract:1,eu_rd_grant:1,jp_rd_grant:1,uk_rd_grant:1,sg_grant:1,hk_grant:1,au_grant:1,capex_opex_relevant_costs:1,federal_capex_grant:1,uk_capex_grant:1,issuance_costs:1};
-var $=function(id){return document.getElementById(id)};
-var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-var cut=function(s,n){s=String(s||"");return s.length>n?s.slice(0,n-1)+"…":s};
-var safeUrl=function(u){return /^https?:\/\//i.test(u||"")?u:"#"};
-var DATA=[];try{DATA=JSON.parse($("gs-fallback").textContent).programs||[]}catch(e){}
-function chips(el,items,name){el.innerHTML=items.map(function(it){return '<label><input type="checkbox" name="'+name+'" value="'+esc(it[0])+'">'+esc(it[1])+'</label>'}).join("")}
-chips($("poc-ind"),Object.keys(CATS).map(function(k){return[k,CATS[k]]}),"ind");chips($("poc-reg"),REGIONS.map(function(r){return[r,r]}),"reg");
-function checked(n){return Array.prototype.slice.call(document.querySelectorAll('input[name="'+n+'"]:checked')).map(function(x){return x.value})}
-function regionOf(p){var r=String(p.region||"").toUpperCase();return ["US","EU","TW","SG","JP"].indexOf(r)>=0?r:"Global"}
-function isZero(p){var c=p.co_funding_ratio||"";return /^\s*(0%|RIA 0%)|100% funded/i.test(c)&&!/equity|debt|dilutive/i.test(c)}
-function isFederal(p){return /^United States \(federal\)/.test(p.jurisdiction||"")&&p.funding_type!=="tax_credit"}
-function usd(n){return "$"+Math.round(n).toLocaleString("en-US")}
-function addM(iso,m){var d=new Date(iso+"T00:00:00Z");d.setUTCMonth(d.getUTCMonth()+m);return d}
-function q(d){return d.getUTCFullYear()+" Q"+(Math.floor(d.getUTCMonth()/3)+1)}
-// Estimated lag (months from filing/deadline to first disbursement) by program type: typical agency review cycles, NOT guaranteed.
-function lag(p){
- if(p.funding_type==="tax_credit")return null;
- if(p.funding_type==="procurement_offtake")return[6,12];
- if(p.funding_type==="corporate_esg_fund")return[3,6];
- if(p.region==="TW")return[3,5];
- if(p.region==="EU")return /^NL|^UK/.test((p.entity_location_required||[]).join(""))?[4,7]:[8,12];
- if(p.region==="US")return p.stacking_layer==="B"?[9,15]:[4,7];
- return[3,6];
-}
-function rollingLike(p){var d=p.deadline_iso;return !d||d>"2028-12-31"||/rolling|ongoing|statutory/.test(p.status_as_of_2026_11_27||"")||(p.region!=="EU"&&d>"2027-06-30")}
-function filingRef(p){return rollingLike(p)?addM(TODAY,1).toISOString().slice(0,10):p.deadline_iso}
-function payout(p){
- if(p.funding_type==="tax_credit")return{start:new Date("2027-07-01T00:00:00Z"),label:"Est. payout: 2027 H2–2028 (after capex / tax filing; transferable credits can be sold)"};
- var L=lag(p),ref=filingRef(p),a=addM(ref,L[0]),b=addM(ref,L[1]);
- return{start:a,label:"Est. payout: "+(q(a)===q(b)?q(a):q(a)+"–"+q(b).replace(String(a.getUTCFullYear())+" ",""))};
-}
-function applyNow(p){return rollingLike(p)||p.deadline_iso<="2027-01-31"}
-function alerts(m){var n=0,basis={},ids=m.map(function(p){return p.id});
- m.forEach(function(p){if(GRANT_BASES[p.cost_basis])basis[p.cost_basis]=(basis[p.cost_basis]||0)+1});
- Object.keys(basis).forEach(function(b){if(basis[b]>1)n++});
- if(ids.indexOf("us-irc-48e-storage-firm")>=0)n++;
- if(m.some(function(p){return p.funding_type==="tax_credit"&&/^United States/.test(p.jurisdiction)})&&m.some(function(p){return /^United States/.test(p.jurisdiction)&&GRANT_BASES[p.cost_basis]}))n++;
- if(m.some(function(p){return p.region==="TW"}))n++;
- if(m.filter(function(p){return p.region==="EU"&&p.funding_type==="government_grant"}).length>1)n++;
- if(m.some(isFederal))n++;
- if(m.some(function(p){return /equity|dilutive/i.test(p.co_funding_ratio||"")}))n++;
- return Math.max(n,1)}
-function run(opts){
- opts=opts||{};
- var ind=opts.industries||checked("ind"),reg=opts.regions||checked("reg"),zero=opts.zero!=null?opts.zero:$("poc-zero").checked,nop=opts.nopitch!=null?opts.nopitch:$("poc-nopitch").checked;
- var m=DATA.filter(function(p){return(!ind.length||ind.indexOf(p.category)>=0)&&(!reg.length||reg.indexOf(regionOf(p))>=0)&&(!zero||isZero(p))&&(!nop||!p.requires_live_pitch)});
- m.forEach(function(p){p._pay=payout(p)});
- m.sort(function(a,b){return a._pay.start-b._pay.start});
- var cap=function(arr){return arr.reduce(function(s,p){return s+(p.amount_ceiling_usd_est||0)},0)},unc=function(arr){return arr.filter(function(p){return !p.amount_ceiling_usd_est}).length};
- var now=m.filter(applyNow),h1=m.filter(function(p){return p._pay.start<new Date("2027-07-01T00:00:00Z")}),h2=m.filter(function(p){return p._pay.start>=new Date("2027-07-01T00:00:00Z")});
- var money=function(arr){var c=cap(arr),u=unc(arr);if(!arr.length)return '<b>—</b><small>no program in this window</small>';return c?'<b>'+usd(c)+'</b><small>'+(u?'+ '+u+' uncapped / formula-based':'&nbsp;')+'</small>':'<b>'+u+' uncapped</b><small>formula-based or budget-pool program(s), no fixed per-project cap</small>'};
- var plus=function(){return ''};
- var out;
- if(!m.length){out='<p class="empty">No programs in the 16-program public sample match these filters. Widen industries or regions, or unlock the full 55-program database.</p>'}
- else{
- out='<div class="cash"><div class="lbl">Total stackable potential (estimated cap) · '+m.length+' verified programs</div><div class="big">'+(cap(m)?usd(cap(m))+(unc(m)?' <small>+ '+unc(m)+' uncapped (formula-based or budget-pool)</small>':''):unc(m)+' uncapped programs <small>(no fixed per-project cap; see verified amounts below)</small>')+'</div>'+(unc(m)?'<div class="fine" style="color:#a7f3e6">Uncapped headline: '+m.filter(function(p){return !p.amount_ceiling_usd_est}).map(function(p){return esc(cut(p.amount_usd_or_local,70))}).join(' · ')+'</div>':'')+
- '<div class="tl"><div><h5>2026 Q4 · Apply now</h5>'+money(now)+'<small>'+now.length+' program(s) open now, rolling, or closing Dec 2026–Jan 2027</small></div>'+
- '<div><h5>2027 H1 · First disbursement wave</h5>'+money(h1)+'<small>Est. disbursement window 3–6 mo after filing: fast-track R&amp;D grants, Phase I, rolling corporate funds</small></div>'+
- '<div><h5>2027 H2 – 2028 · Capex / EU / tax-credit wave</h5>'+money(h2)+'<small>Est. disbursement window 9–18 mo: EU grants, US IRA transferable credits, Phase II</small></div></div>'+
- '<div class="fine">Amounts are published per-project maximums (indicative FX), not expected awards. Est. disbursement windows are based on each program\'s verified deadline/window plus typical agency review cycles. Payout dates are not guaranteed.</div></div>'+
- '<div class="plist"><table><thead><tr><th>Program</th><th>Region</th><th>Verified funding amount</th><th>Deadline / window</th><th>Co-funding</th><th>Est. payout window</th></tr></thead><tbody>'+
- m.map(function(p){return '<tr><td><span class="lay">'+esc(p.stacking_layer)+'</span><a href="'+esc(safeUrl(p.official_url))+'" target="_blank" rel="noopener nofollow">'+esc(p.name)+'</a><br><span class="tag">official source · verified '+esc(p.source_verified_date)+'</span>'+(p.requires_live_pitch?' <span class="tag pitch">live pitch: founder (we supply AI deck)</span>':'')+'</td><td>'+esc(p.jurisdiction)+'</td><td title="'+esc(p.amount_usd_or_local)+'">'+esc(cut(p.amount_usd_or_local,95))+'</td><td>'+esc(cut(p.deadline_or_window,90))+'</td><td>'+esc(cut(p.co_funding_ratio,60))+'</td><td class="pay">'+esc(p._pay.label.replace(/ \(.*\)$/,""))+'</td></tr>'}).join("")+'</tbody></table></div>'+
- '<div class="vault" id="poc-vault"><div class="blur" aria-hidden="true">Rule 1 ████████ cost line ██████ cannot ███ combined ████████. Rule 2 ██████ facility █████ choose ███. Step 1 ██████ file ████ by ██/██. Step 2 ████ LOI ██████. Checklist: ████, ████, ██████, ████████...<br><br>████████ ██████ ███ ████████ ███████ ████ ██████ ███ ██████████ ████ ███████</div>'+
- '<div class="over"><ul><li>🔒 Double-Dipping &amp; Mutual-Exclusivity Rules: <span style="color:var(--warn)">'+alerts(m)+' compliance alert(s) detected for this stack</span> (45Q/48E, 2 CFR 200.459, EU State Aid &amp; Taiwan co-funding traps)</li><li>🔒 Exact 4-Layer Filing Sequence (A → D → C → B) &amp; Document Checklist</li><li>🔒 AI-Generated Application Drafts, Budget Tables &amp; Pitch Deck Scripts</li></ul>'+
- '<div class="cta"><!-- CHECKOUT-SWAP:VAULT-PREP-1000 - replace href with the Polar/Gumroad checkout URL for the US$1,000 Advisory & AI Filing Prep product --><a class="btn" href="#early-access">Pay US$1,000 Upfront Advisory &amp; AI Filing Prep Fee to Unlock &amp; Start Filing</a>'+
- '<p>Includes full 55-program cross-border stacking audit, compliance &amp; non-overlap clearance, and ready-to-file application kits. Success fee: 5–10% tiered on disbursed tranches only (10% up to $500K, 5% above $500K; US federal grants structured compliantly under 2 CFR 200.459).</p></div>'+
- '<div class="sec"><!-- CHECKOUT-SWAP:VAULT-DB-29-99 - replace href with the Polar/Gumroad checkout URL for the $29 Starter / $99 Full DB + MCP products --><a href="#pricing">AI Agent or Researcher? Grab the 55-Program Database + MCP Server for $29 / $99.</a></div></div></div>'+
- '<p class="fine">Live Preview matched '+m.length+' programs from our 16-program public sample. The full 55-program, 8-industry database adds more programs to every layer.</p>';
- }
- $("poc-out").innerHTML=out;
- return{matched:m.length,cap:cap(m),uncapped:unc(m),apply_now:cap(now),h1:cap(h1),h2:cap(h2),alerts:m.length?alerts(m):0,payouts:m.map(function(p){return p.id+": "+p._pay.label})};
-}
-function setPreset(i){var p=PRESETS[i];if(!p)return;$("poc-desc").value=p.d;$("poc-proj").textContent="Demo project: "+p.d;
- document.querySelectorAll('input[name="ind"]').forEach(function(x){x.checked=p.i.indexOf(x.value)>=0});
- document.querySelectorAll('input[name="reg"]').forEach(function(x){x.checked=p.r.indexOf(x.value)>=0});
- document.querySelectorAll("#poc-presets button").forEach(function(b){b.classList.toggle("on",+b.dataset.p===i)});
- return run({industries:p.i,regions:p.r,zero:$("poc-zero").checked,nopitch:$("poc-nopitch").checked})}
-window.GS_POC={get count(){return DATA.length},run:run,preset:setPreset,presets:PRESETS};
-document.querySelectorAll("#poc-presets button").forEach(function(b){b.addEventListener("click",function(){setPreset(+b.dataset.p)})});
-$("poc-run").addEventListener("click",function(){document.querySelectorAll("#poc-presets button").forEach(function(b){b.classList.remove("on")});$("poc-proj").textContent=$("poc-desc").value?"Your project: "+$("poc-desc").value:"";run()});
-var cur=0;function fromHash(){var hm=/poc-demo-([1-8])/.exec(location.hash||"");return hm?+hm[1]-1:0}
-cur=fromHash();setPreset(cur);
-window.addEventListener("hashchange",function(){var h=/poc-demo-([1-8])/.exec(location.hash||"");if(h)setPreset(cur=+h[1]-1)});
-if(window.fetch&&location.protocol!=="file:"){fetch("./data/programs_sample.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.programs&&j.programs.length===16){DATA=j.programs;var on=document.querySelector("#poc-presets button.on");if(on)setPreset(+on.dataset.p);else run()}}).catch(function(){})}
-})();
-</script>
-<!-- ===== GS-POC END ===== -->
-
-<section id="stack"><div class="wrap">
-<h2>Single-Project Multi-Grant Stacking Engine</h2>
-<p class="sub">One project in, a <b>Maximum Stacking Blueprint</b> out. MCP tool: <code>stack_funding_for_project</code>.</p>
-<div class="grid g4">
-<div class="card layer"><b>Layer A</b><h3>Home-base R&amp;D grants</h3><p>Taiwan A+ / SBIR / R&amp;D transformation, US SBIR/STTR (DOE, NSF, NIH, Air Force).</p></div>
-<div class="card layer"><b>Layer B</b><h3>Deployment tax credits &amp; capex</h3><p>45X, 45Q, 48E storage, Arizona Qualified Facility credit, Texas semiconductor fund, DOE loans.</p></div>
-<div class="card layer"><b>Layer C</b><h3>Cross-border subsidies</h3><p>EU Innovation Fund 2026, Horizon Europe, EIC, Innovate UK, MAS, HKMA.</p></div>
-<div class="card layer"><b>Layer D</b><h3>Corporate ESG / offtake</h3><p>Frontier CDR offtake, First Movers Coalition, corporate climate funds, NATO Innovation Fund.</p></div>
-</div>
-<p class="sub" style="margin-top:18px">Every blueprint includes double-dip checks (one cost line, one public grant), a recommended application sequence (A → D → C → B), a theoretical stackable ceiling, and a two-stage fee summary.</p>
-<pre>$ stack_funding_for_project (anonymized circular-economy / US-expansion demo)
-Layer A: tw-rd-transformation-alliance, doe-sbir-fall-2026
-Layer B: az-qualified-facility-credit, us-irc-45q, us-irc-45x
-Layer C: eu-if26-maritime (needs EU/EEA entity)
-Layer D: closed-loop-partners, first-movers-coalition, frontier-cdr-offtake
-[Compatibility checks &amp; filing sequence: unlocked with the US$1,000 Advisory &amp; AI Filing Prep Fee]
-Theoretical ceiling (published caps only): USD 36,240,000 + 6 formula-based credits/funds
-Fees: Stage 1 fixed prep per program; Stage 2 5–10% tiered of each disbursed tranche (10% up to US$500K, 5% above); US federal items: doe-sbir-fall-2026 -&gt; client self-funded milestone fee</pre>
-</div></section>
-
-<section id="industries"><div class="wrap"><h2>8 high-value industries</h2><p class="sub">Verified active programs per industry (v1 snapshot).</p>
-<div class="grid g4"><div class="card"><div class="num">8</div><h3>Circular Economy, Waste-to-Fuel &amp; Corporate ESG Mandatory-Spend</h3></div><div class="card"><div class="num">8</div><h3>US Engineering, Advanced Manufacturing, Chips &amp; Infrastructure (incl. Taiwan manufacturing upgrade)</h3></div><div class="card"><div class="num">9</div><h3>AI Infrastructure, Compute, Semiconductors &amp; Deep-Tech</h3></div><div class="card"><div class="num">7</div><h3>Energy Transition, Grid, Storage &amp; Clean Power</h3></div><div class="card"><div class="num">5</div><h3>Biotech, Precision Medicine, Oncology/Radiopharma &amp; MedTech</h3></div><div class="card"><div class="num">5</div><h3>Defense, Aerospace, Robotics &amp; Dual-Use</h3></div><div class="card"><div class="num">7</div><h3>Quant Finance, FinTech, Tokenization, RegTech &amp; Green Finance</h3></div><div class="card"><div class="num">6</div><h3>Quantum, Robotics/Physical AI, Critical Minerals &amp; Next-Gen Comms</h3></div></div></div></section>
-
-<section id="data"><div class="wrap"><h2>Live preview — verified programs</h2>
-<p class="sub">16 of 55 records. Every record has an official URL, verification date, co-funding ratio and live-pitch flag. Full DB (JSON + CSV) ships with every paid tier. Free 16-record sample: <a href="data/programs_sample.json">data/programs_sample.json</a>.</p>
-<div class="tbl"><table><thead><tr><th>Program</th><th>Jurisdiction</th><th>Amount</th><th>Deadline / window</th><th>Co-funding</th><th>Live pitch</th><th>Source</th></tr></thead>
-<tbody><tr><td><b>EU Innovation Fund 2026 Net-Zero Technologies Call (IF26 NZT)</b><br><small>Circular Economy, Waste-to-Fuel &amp; Corporate ESG Mandatory-Spend</small></td><td>European Union (EU/EEA)</td><td>EUR 3.3 billion call budget; topics: large-scale (CAPEX &gt;EUR100M), small/medium (EUR2.5-100M), clean-tech manufacturing &amp; critical raw materials (&gt;EUR2.5M), pilots (&gt;EUR2.5M)</td><td>Planned opening 2026-12-03; planned closure April 2027 (exact day in call text on Funding &amp; Tenders Portal)</td><td>Grant covers part of relevant costs; client funds remainder (rate per call text)</td><td>No</td><td><a href="https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-nzt-call_en" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>Frontier Carbon Removal Offtakes, Prepurchases &amp; R&amp;D Grants</b><br><small>Circular Economy, Waste-to-Fuel &amp; Corporate ESG Mandatory-Spend</small></td><td>Global</td><td>Frontier RFP anticipates &#x27;several hundreds of millions of dollars in offtakes&#x27;; multi-year pay-on-delivery agreements</td><td>Rolling: offtakes reviewed/purchased on a regular rolling basis; 2026 prepurchases &amp; R&amp;D grants reviewed on rolling basis</td><td>0% (buyer pays per delivered ton; revenue, not cost-share)</td><td>No</td><td><a href="https://frontierclimate.com/apply/offtake" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>Arizona Qualified Facility Tax Credit</b><br><small>US Engineering, Advanced Manufacturing, Chips &amp; Infrastructure (incl. Taiwan manufacturing upgrade)</small></td><td>United States - Arizona</td><td>Refundable credit = lesser of 10% of qualifying capital investment, USD 20k per net new job (USD 30k if investment &gt; USD 2B), or USD 30M per taxpayer per year. Statewide cap USD 125M/yr; 2026: USD 55.1M preapproved, USD 69.9M remaining as of 2026-06-30.</td><td>Rolling, first-come first-served; no preapproval after 2030-12-31</td><td>Post-capex refundable tax credit (client funds capex first)</td><td>No</td><td><a href="https://www.azcommerce.com/incentives/qualified-facility-tax-credit/" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>US 45X Advanced Manufacturing Production Credit (post-OBBBA)</b><br><small>US Engineering, Advanced Manufacturing, Chips &amp; Infrastructure (incl. Taiwan manufacturing upgrade)</small></td><td>United States (federal)</td><td>Per-unit credit for eligible components. Full rates for 2026 sales; solar/battery/inverter phase down 75% (2030), 50% (2031), 25% (2032); critical minerals full through 2030 then phase down to 2033; wind components only if sold by 2027-12-31.</td><td>Claimed annually (Form 7207); component-specific phase-outs 2027-2033</td><td>Post-production tax credit (transferable for cash)</td><td>No</td><td><a href="https://www.irs.gov/credits-deductions/advanced-manufacturing-production-credit" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>A+企業創新研發淬鍊計畫－企業創新研發布局推動計畫（國內研發中心）</b><br><small>AI Infrastructure, Compute, Semiconductors &amp; Deep-Tech</small></td><td>Taiwan</td><td>補助款不超過新臺幣3,000萬元；補助比例≤計畫總經費50%；期程2年</td><td>隨到隨審，受理至115年12月31日（親送17:00前；掛號以郵戳為憑）</td><td>50% client match</td><td>Yes</td><td><a href="https://service.moea.gov.tw/EE514/tw/aiip/527.html" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>NEDO Deep-Tech Startup Fund / International Joint R&amp;D (Eureka Globalstars Japan 2026)</b><br><small>AI Infrastructure, Compute, Semiconductors &amp; Deep-Tech</small></td><td>Japan (+15 partner countries incl. Singapore, UK, Germany, France, Canada, Korea)</td><td>Up to JPY 100 million per project; subsidy &lt;= 2/3 of eligible costs; 2-3 years</td><td>2026-10-07 to 2027-01-20 12:00 JST (J-Grants + Eureka SmartSimple)</td><td>33% client match (subsidy &lt;= 2/3)</td><td>No</td><td><a href="https://www.nedo.go.jp/koubo/CA2_100541.html" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>DOE Grid SCALED - Grid Supply Chain Alternatives to Lead Energy Dominance (DE-FOA-0003641)</b><br><small>Energy Transition, Grid, Storage &amp; Clean Power</small></td><td>United States (federal)</td><td>USD 237 million total; ~70 awards; cooperative agreements; cost share required</td><td>Full applications due 2027-02-08</td><td>Cost share required (ratio per NOFO)</td><td>No</td><td><a href="https://simpler.grants.gov/opportunity/f5ae758f-11a7-4897-81c2-553821ff2270" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>US 48E Clean Electricity Investment Credit - energy storage &amp; non-wind/solar tech</b><br><small>Energy Transition, Grid, Storage &amp; Clean Power</small></td><td>United States (federal)</td><td>Investment tax credit on qualified investment (rate per 48E incl. adders). Storage exempt from OBBBA wind/solar termination.</td><td>Active for storage &amp; other technologies; wind/solar beginning construction after 2026-07-04 must be placed in service by 2027-12-31</td><td>Post-capex tax credit (transferable for cash)</td><td>No</td><td><a href="https://www.irs.gov/instructions/i3468" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>NIH/CDC/FDA Parent SBIR (R43/R44, Clinical Trial Optional) PA-27-100</b><br><small>Biotech, Precision Medicine, Oncology/Radiopharma &amp; MedTech</small></td><td>United States (federal)</td><td>Per-award budgets per FOA (not restated on listing page fetched)</td><td>Next due date 2027-01-05 (5pm local); standard Sep 5 / Jan 5 / Apr 5; FOA expires 2027-04-06</td><td>0% (100% funded)</td><td>No</td><td><a href="https://seed.nih.gov/small-business-funding/find-funding/sbir-sttr-funding-opportunities" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>EU Cancer Mission 2027 call (HORIZON-MISS-2027-02-CANCER)</b><br><small>Biotech, Precision Medicine, Oncology/Radiopharma &amp; MedTech</small></td><td>EU + Associated Countries</td><td>Topic budgets per Mission work programme</td><td>Single-stage; closes 2027-09-16 17:00 CEST</td><td>RIA 0% (100% of eligible costs)</td><td>No</td><td><a href="https://hadea.ec.europa.eu/calls-proposals/cancer-mission-calls-2027_en" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>Department of the Air Force SBIR Specific Topics 27.BZ - Release 2 (AFWERX)</b><br><small>Defense, Aerospace, Robotics &amp; Dual-Use</small></td><td>United States (federal)</td><td>Phase I up to USD 323,000 (&lt;=6 months); Phase II up to USD 2.1M (&lt;=24 months)</td><td>Pre-release 2026-11-04; opens 2026-12-02; closes 2027-01-05 (DSIP)</td><td>0% (100% funded)</td><td>No</td><td><a href="https://afwerx.com/get-funded/" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>NATO Innovation Fund (NIF) - direct investment</b><br><small>Defense, Aerospace, Robotics &amp; Dual-Use</small></td><td>24 NATO Allied nations</td><td>EUR 1 billion AUM; initial tickets EUR 3-15 million (seed to Series B) with follow-on reserves</td><td>Rolling (NIF Connect form)</td><td>Equity (no cost-share; dilutive)</td><td>Yes</td><td><a href="https://www.nif.fund/about/" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>MAS Financial Sector Technology and Innovation Scheme (FSTI 4.0)</b><br><small>Quant Finance, FinTech, Tokenization, RegTech &amp; Green Finance</small></td><td>Singapore</td><td>Up to SGD 220 million over three years across six tracks (Centre of Excellence, Institution Project, AI Pathfinder, Infrastructure &amp; Platform, Manpower, Hackcelerator Scale-Up Grant)</td><td>Open (published 2026-08-31); apply via MAS FinTech Office ~3 months before project start</td><td>Co-funding % per track (client funds remainder)</td><td>No</td><td><a href="https://www.mas.gov.sg/schemes-and-initiatives/fsti-scheme" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>HKMA Green and Sustainable Finance Grant Scheme (incl. transition bonds/loans)</b><br><small>Quant Finance, FinTech, Tokenization, RegTech &amp; Green Finance</small></td><td>Hong Kong SAR</td><td>Bond track: up to HK$2.5M per issue (50% of eligible costs); external review subsidy up to HK$800k; bonds issued on/after 2026-04-24 must exceed HK$2.5bn</td><td>Extended to 2027 (refinements effective 2026-04-24)</td><td>50% client cost</td><td>No</td><td><a href="https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/bond-market-development/tax-concessions-and-incentive-schemes/" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>TechBridge UK-Netherlands Call 2026 - Quantum Technologies</b><br><small>Quantum, Robotics/Physical AI, Critical Minerals &amp; Next-Gen Comms</small></td><td>Netherlands + United Kingdom</td><td>NL budget EUR 1.2M; max EUR 300,000 per Dutch consortium; rates e.g. SME research 45% / development 35%</td><td>2026-11-02 to 2027-02-09 17:00 CET</td><td>55-65% client match (SME: 45% research / 35% development funded)</td><td>No</td><td><a href="https://english.rvo.nl/subsidies-financing/techbridge/uk-call-2026-quantum-technologies" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr><tr><td><b>Horizon Europe CL4 Digital 2027 - Advanced integrated photonic devices (HORIZON-CL4-2027-05-DIGITALEMERGING-03)</b><br><small>Quantum, Robotics/Physical AI, Critical Minerals &amp; Next-Gen Comms</small></td><td>EU + Associated Countries</td><td>EUR 25 million (one topic)</td><td>Opened 2026-11-17; deadline 2027-03-18</td><td>RIA 0% (100% of eligible costs)</td><td>No</td><td><a href="https://hadea.ec.europa.eu/news/horizon-europe-cluster-4-digital-2027-calls-now-published-2026-10-05_en" rel="nofollow noopener" target="_blank">official</a><br><small>verified 2026-11-27</small></td></tr></tbody></table></div></div></section>
-
-<section id="agents"><div class="wrap"><h2>Built for AI agents</h2><p class="sub">MCP server (stdio) + JSON HTTP API. Four tools your agent can call.</p>
-<div class="grid g4">
-<div class="card"><h3>search_funding_opportunities</h3><p>industry, country, funding_type, max_deadline, keyword, co_funding_ratio, requires_live_pitch</p></div>
-<div class="card"><h3>get_program_application_kit</h3><p>Eligibility scorecard, document checklist, application outline, fee + compliance note</p></div>
-<div class="card"><h3>list_upcoming_deadlines</h3><p>Everything closing in the next N days</p></div>
-<div class="card"><h3>stack_funding_for_project</h3><p>Maximum Stacking Blueprint across Layers A–D</p></div>
-</div>
-<pre>{ "mcpServers": { "grantstack-radar": { "command": "node", "args": ["/path/to/mcp-server/server.js"] } } }</pre>
-<p class="sub">Live pitch flagged? You present yourself. We generate the pitch deck and Q&amp;A rehearsal script, and we don't staff the room.</p>
-</div></section>
-
-<section id="pricing"><div class="wrap"><h2>Pricing: Upfront Advisory/Prep Fee + Disbursed Tranche %</h2>
-<p class="sub">Stage 1 is a fixed upfront fee, paid at checkout. Stage 2 is an optional success/milestone fee on each disbursed tranche, under a separate signed agreement.</p>
+<section id="poc"><div class="wrap">
+<h2 id="pocTitle">Live POC：台美疊加結果</h2>
+<p class="sub" id="pocDemo"></p>
 <div class="grid g3">
-<div class="card price"><h3>Starter Intel</h3><div class="amt">US$29</div><ul><li>Verified program list for 1 industry (JSON/CSV)</li><li>Deadline calendar</li><li>Official source links</li></ul><!-- CHECKOUT-SWAP:POLAR_CHECKOUT_URL_STARTER - replace href with the Polar/Gumroad checkout URL for the Starter product --><a class="btn" href="#early-access">Buy Starter</a></div>
-<div class="card price hot"><h3>Full 8-Industry DB + MCP</h3><div class="amt">US$99</div><ul><li>All 55 programs, 8 industries</li><li>MCP server + JSON API (4 tools incl. Stacking Engine)</li><li>v1 snapshot verified 2026-11-27 (JSON + CSV)</li></ul><!-- CHECKOUT-SWAP:POLAR_CHECKOUT_URL_FULL - replace href with the Polar/Gumroad checkout URL for the Full product --><a class="btn" href="#early-access">Buy Full DB + MCP</a></div>
-<div class="card price"><h3>AI Application &amp; Filing Prep</h3><div class="amt">US$1,000</div><ul><li>US$1,000 upfront per program (tax-credit filing, standard grant, or complex EU Innovation Fund / Horizon / DOE application)</li><li>Eligibility scorecard, draft narrative, budget template, docs checklist</li><li>AI pitch deck + Q&amp;A script when a live pitch is required</li></ul><!-- CHECKOUT-SWAP:POLAR_CHECKOUT_URL_PREP - replace href with the Polar/Gumroad checkout URL for the Prep product --><a class="btn" href="#early-access">Buy Prep Kit</a></div>
+ <div class="card"><h3>已查證的台美可疊加計畫</h3><div class="big" id="kCount"></div><p id="kSplit"></p></div>
+ <div class="card"><h3>有上限計畫的金額合計（估）</h3><div class="big" id="kCap"></div><p>依官方公告上限加總（新臺幣以指示性匯率換算美元），實際核定金額由主管機關決定。</p></div>
+ <div class="card"><h3>無上限的稅抵免／公式型計畫</h3><div class="big" id="kUnc"></div><p>依支出比例或產量計算，專案越大、可抵減的金額越大。</p></div>
 </div>
-<div class="card" style="margin-top:16px"><h3>Stage 2 — Disbursed Tranche %</h3><p>5–10% tiered success fee on each disbursed tranche (10% on amounts up to US$500K, 5% above US$500K), quoted per engagement and set in a signed milestone agreement. Taiwan, EU, corporate ESG and private incentives use a standard milestone/success-fee agreement, subject to each program's rules. US tax credits are billed as fixed fees only.</p></div>
-<div class="note" style="margin-top:16px"><b>US federal compliance note:</b> US federal awards: 2 CFR 200.459(a) makes consultant costs allowable only when &#x27;not contingent upon recovery of the costs from the Federal Government&#x27; - so no contingency/percentage success fee may be charged to, budgeted in, or used as cost-share for a federal award. For US federal programs our success/milestone fee is a client self-funded milestone/compliance-management fee paid from non-federal funds. Taiwan / EU / corporate ESG / private incentives can use a standard milestone/success-fee agreement, subject to each program&#x27;s own rules and local counsel review. US tax-credit work (45X/45Q/48E, state credits) is billed as fixed fees only (US tax-practice rules, e.g. Circular 230 §10.27, may restrict contingent fees). Not legal or tax advice.</div>
+<div class="grid g2" style="margin-top:14px">
+ <div class="card"><h3><span class="tag tw">TW</span>台灣側計畫</h3><div id="listTW"></div></div>
+ <div class="card"><h3><span class="tag">US</span>美國側計畫</h3><div id="listUS"></div></div>
+</div>
+
+<h3 style="margin:26px 0 8px">現金流與撥款時間軸（Est. disbursement window）</h3>
+<div class="grid g3">
+ <div class="card wave"><h3>2026 Q4｜立即送件（Apply Now）</h3><div id="w1"></div></div>
+ <div class="card wave"><h3>2027 H1｜第一波補助撥款（First Wave）</h3><div id="w2"></div></div>
+ <div class="card wave"><h3>2027 H2–2028｜大型資本支出／稅抵免（Major Capex / Tax Credit Wave）</h3><div id="w3"></div></div>
+</div>
+<p class="fine">美國 SBIR/STTR 有持股資格限制（多數須由美國公民或永久居民過半持有），台資美國子公司通常改走稅抵免、州級基金、DOE 融資與政府採購。Est. disbursement window 是依計畫類型（補助、稅抵免、融資）推估的時間，不是主管機關的承諾。送件前請以官方網址最新公告為準。</p>
+
+<div class="grid g2" style="margin-top:14px">
+ <div class="card calc"><h3>成功費試算（Tier 2）</h3>
+  <label class="fine" for="amt">預估核准金額（US$）</label>
+  <input type="number" id="amt" min="0" step="50000"><input type="range" id="rng" min="100000" max="20000000" step="100000">
+  <div id="feeOut" style="margin-top:10px"></div>
+  <p class="fine">US$200 萬以內收 15%–20%，超過部分降為 10%–12%。美國聯邦補助案的費用由企業自有資金支付，不從聯邦補助款扣抵。這是試算，不是報價。</p></div>
+ <div class="card vault"><h3>台美疊加合規架構書（Tier 1 解鎖）</h3>
+  <div class="blur" aria-hidden="true">
+   <p>■■■■ 雙重領取合規禁區 ■■■■■■■■■■■■ ■■■■■■■ ■■■■■■■■■■■■■■■■■</p>
+   <p>■■ 最佳送件順序 ■■■■■ → ■■■■■■■■ → ■■■■■■■■■■■■■ ■■■■■■■■■■</p>
+   <p>■■■■ 成本歸屬切分 ■■■■■■■■■■■■■■■■■ ■■■■■■■■ ■■■■■■■■■■■■■■■</p>
+   <p>■■■ 完整申請書與財稅包 ■■■■■■■■■■ ■■■■■■■■■■■ ■■■■■■■■■■■■■■■</p></div>
+  <div class="lock"><b>US$3,000 – US$5,000／案</b><span style="font-size:14px;color:var(--mut)">雙重領取合規禁區、最佳送件順序、成本歸屬切分、完整申請書套件，由 AI 全自動生成</span>
+  <a class="btn" href="mailto:j381936@gmail.com?subject=GrantStack%20Radar%20%E5%8F%B0%E7%BE%8E%E7%96%8A%E5%8A%A0%E6%9E%B6%E6%A7%8B%E6%9B%B8">預約解鎖</a></div></div>
+</div>
 </div></section>
 
-<section id="early-access"><div class="wrap"><div class="card"><h2>Early access</h2><p>Checkout links are opening shortly. To get access now, or to ask about an AI Application &amp; Filing Prep kit for a specific program, email <a href="mailto:j381936@gmail.com?subject=GrantStack%20Radar%20Access">j381936@gmail.com</a>. You'll get a reply within 1 business day (Asia/Taipei).</p><!-- CHECKOUT-SWAP:EARLY-ACCESS - add Polar/Gumroad buttons here once live --><a class="btn" href="mailto:j381936@gmail.com?subject=GrantStack%20Radar%20Access">Email for access</a></div></div></section>
+<section id="legion"><div class="wrap">
+<h2>100% AI Agents 軍團零人工運作架構</h2>
+<p class="sub">5 支 AI 軍團 24/7 串接運作。沒有業務、沒有顧問、沒有寫手，固定薪資成本是零。</p>
+<div class="grid g3" style="margin-bottom:14px">
+ <div class="card"><div class="zero">0</div><p>名人類員工（Zero Human Headcount）</p></div>
+ <div class="card"><div class="zero">24/7</div><p>全年無休，政策更新到案件交付全自動</p></div>
+ <div class="card"><div class="zero">90%+</div><p>目標毛利率【假設】：成本主要是模型與雲端費用</p></div>
+</div>
+<div class="grid g5">
+ <div class="card agent"><div class="n">AGENT SQUAD 01</div><h3>政策監控雷達</h3><p>每天掃台美主管機關、Grants.gov、IRS、州政府公告，新計畫與截止日自動入庫並查證官方網址。</p></div>
+ <div class="card agent"><div class="n">AGENT SQUAD 02</div><h3>台美合規疊加審查引擎</h3><p>比對同一筆成本能否重複申請、自籌比例、送件順序與台美法規衝突，標出禁區。</p></div>
+ <div class="card agent"><div class="n">AGENT SQUAD 03</div><h3>AI 申請書與財稅包生成</h3><p>自動產出計畫書、預算表、研發支出歸戶與稅抵免文件，交客戶與簽證會計師覆核。</p></div>
+ <div class="card agent"><div class="n">AGENT SQUAD 04</div><h3>全自動獲客分發</h3><p>經由 VC、加速器、銀行通路與 MCP 接口批量掃描企業，自動篩出大案並送出報價。</p></div>
+ <div class="card agent"><div class="n">AGENT SQUAD 05</div><h3>資本與金融飛輪</h3><p>追蹤核准到撥款的進度，中長期對接過橋墊款資金方與稅抵免買方。</p></div>
+</div>
+<div class="tbl" style="margin-top:14px"><table>
+<tr><th>運作方式</th><th>人力</th><th>交付方式</th></tr>
+<tr><td>Boast.ai（北美研發稅抵免）</td><td>LinkedIn 公開資料約 89–116 人</td><td>真人專家＋業務，需預約諮詢才能報價</td></tr>
+<tr><td>Pocketed（北美中小企業補助，已被 Deloitte Canada 收購）</td><td>真人寫手團隊</td><td>免費配對，申請書由真人撰寫</td></tr>
+<tr><td><b>GrantStack Radar</b></td><td><b>0 人（100% AI Agents 軍團）</b></td><td><b>AI 全自動，MCP／API 也能直接調用</b></td></tr>
+</table></div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>尊榮三層定價</h2>
+<p class="sub">只做台美高金額大案，不打價格戰。</p>
+<div class="grid g3">
+ <div class="card price"><h3>Tier 1｜台美跨國疊加與合規架構書</h3><div class="amt">US$3,000 – 5,000<small style="font-size:14px;color:var(--mut)">／案</small></div>
+  <ul><li>AI 全自動生成</li><li>解鎖雙重領取合規禁區</li><li>最佳送件順序與時程</li><li>完整申請書與財稅包</li></ul></div>
+ <div class="card price hot"><h3>Tier 2｜核撥成功抽成</h3><div class="amt">15% – 20%</div>
+  <ul><li>核准金額之 15%–20%，比照北美市場行情（Boast 15–25%、Pocketed 20%）</li><li>超過 US$200 萬的大案，超過部分降至 10%–12%</li><li>美國聯邦補助案依 <code>2 CFR § 200.459(a)</code>：或有費用不得列為聯邦補助的可報銷成本，因此由企業自有資金支付里程碑／合規管理費，絕不從聯邦補助款扣抵</li></ul></div>
+ <div class="card price"><h3>Tier 3｜企業級 AI Agent（MCP）與通路 API</h3><div class="amt">企業年約</div>
+  <ul><li>VC／加速器／銀行批量掃描投資組合或客戶</li><li>企業內部 AI 系統直接調用</li><li>白標報告與案源分潤</li></ul></div>
+</div>
+</div></section>
+
+<section id="flywheel"><div class="wrap">
+<h2>短・中・長獨角獸飛輪</h2>
+<p class="sub">先收高毛利服務費，再握有核准案件流，最後進入資本與金融市場。</p>
+<div class="flow">
+ <div class="card"><div class="n" style="color:var(--acc);font-size:12px">短期｜0–12 個月</div><h3>台美 6 大賽道 AI 疊加</h3><p>US$3,000–5,000 疊加合規架構書＋15%–20% 成功費。先做台廠赴美與美商台灣供應鏈的大案。</p></div>
+ <div class="card"><div class="n" style="color:var(--acc);font-size:12px">中期｜12–36 個月</div><h3>通路整批導流＋企業 MCP 年約</h3><p>綁定台美 VC、銀行、加速器整批導流（Pocketed 靠 Scotiabank 與加速器做大的同一招），企業 AI 系統簽 MCP 年約。</p></div>
+ <div class="card"><div class="n" style="color:var(--acc);font-size:12px">長期｜36 個月以上</div><h3>過橋墊款＋IRA 稅抵免變現撮合</h3><p>對標 Boast 的 US$1 億債權額度做核准後過橋墊款；對標 Crux 撮合美國 IRA 可轉讓稅抵免交易。</p></div>
+</div>
+</div></section>
+
+<section id="vs"><div class="wrap">
+<h2>競品對照（公開資料）</h2>
+<div class="tbl"><table>
+<tr><th>公司</th><th>做什麼</th><th>收費</th><th>公開規模</th><th>GrantStack Radar 的差異</th></tr>
+<tr><td>Boast.ai</td><td>美加研發稅抵免</td><td>成功費 15–25%</td><td>1,500+ 客戶、協助取回 US$6 億+；Series A US$2,300 萬＋US$1 億債權額度；估值未公開</td><td>只做美加、只做研發稅抵免、靠真人團隊</td></tr>
+<tr><td>Pocketed</td><td>北美中小企業補助配對與代寫</td><td>免費版＋Pocketed+ 年費（合作價值標示 US$359）＋成功費 20%</td><td>17,000–25,000+ 企業用戶；2025/3 被 Deloitte Canada 收購，金額未公開</td><td>小額補助、真人寫手</td></tr>
+<tr><td>Crux</td><td>美國 IRA 稅抵免交易＋基建債權市場</td><td>交易手續費</td><td>累計募資逾 US$7,700 萬；債權市場上線 2 個月成交 US$7 億</td><td>只做下游交易；GrantStack 在上游產生案件</td></tr>
+</table></div>
+</div></section>
+
 <footer><div class="wrap">
-<p><a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · <a href="refund.html">Refund Policy</a> · Contact: <a href="mailto:j381936@gmail.com">j381936@gmail.com</a></p>
-<p>Information only. Not legal, tax or investment advice. No award is guaranteed. Program data was verified against official sources on 2026-11-27 (Asia/Taipei). Re-check the official URL before you apply. USD figures use indicative FX. © 2026 GrantStack Radar. Operated by Kelly Wang (GrantStack Radar), Taiwan.</p>
+<p>GrantStack Radar · 營運者：Kelly Wang · <a href="mailto:j381936@gmail.com">j381936@gmail.com</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund</a></p>
+<p>計畫資料查證日期：2026-11-27（Asia/Taipei）。本頁僅供資訊參考，不構成法律、稅務或投資建議，也不保證任何計畫核准。金額上限以官方公告為準，新臺幣以指示性匯率換算。完整資料庫與合規規則不公開。</p>
 </div></footer>
+
+<script>
+var D={"sectors":[{"k":"ai","n":"AI 算力與半導體供應鏈","tag":"台灣 A+／前瞻研發抵減 × 美國州級晶片基金／NSF／AZ 建廠抵免","demo":"台灣 AI 伺服器／先進封裝廠：台灣設研發中心＋赴美（德州／亞利桑那）設廠","ids":["tw-aplus-rd-center","tw-iia-10-2","tw-sbir","tx-semiconductor-innovation-fund","az-qualified-facility-credit","nsf-sbir-sttr","nairr-pilot","us-irc-45x"]},{"k":"energy","n":"新能源、儲能與 IRA 減碳基建","tag":"美國 IRA 稅抵免（可轉讓變現）× 台灣節能減碳投資抵減","demo":"台灣儲能系統商：美國儲能案場＋電網設備，台灣產線節能升級","ids":["us-irc-48e-storage-firm","us-6418-transfer","doe-grid-scaled","us-irc-45x","doe-edf-title17","tw-iia-10-1"]},{"k":"bio","n":"生醫、精準醫療與高階醫材","tag":"美國 NIH SBIR／BARDA／Sec. 41 × 台灣生技醫藥條例 25% 研發抵減","demo":"台灣精準醫療／醫材公司：美國子公司做 FDA 路徑與研發抵免（Sec. 41），台灣端申請生技條例抵減","ids":["nih-parent-sbir-pa27100","barda-baa","us-irc-41","tw-biotech-act-credits","tw-sbir"]},{"k":"mfg","n":"美國基礎工程、赴美製造與國防雙用途","tag":"美國聯邦＋州建廠抵免／DOE 融資／DoD 採購 × 台灣研發轉型補助","demo":"台灣精密製造廠赴美設廠，同時切入國防雙用途供應鏈","ids":["az-qualified-facility-credit","us-irc-45x","doe-edf-title17","dow-sbir-fy27-r2-navy-army","diu-ers-gauntlet-ii","tw-rd-transformation-alliance","tw-rd-transformation-individual","tw-iia-10-1"]},{"k":"space","n":"太空航太、機器人與量子材料","tag":"NASA SBIR/STTR／空軍 AFWERX／NSF × 台灣 A+ 前瞻研發","demo":"台美太空／機器人團隊：符合 SBIR 美方持股資格的美國公司申請 NASA 與空軍 SBIR，台灣端做核心研發","ids":["nasa-sbir-sttr","daf-sbir-27bz-r2","daf-sttr-27tz-r2","nsf-sbir-sttr","nairr-pilot","tw-aplus-rd-center","tw-iia-10-2"]},{"k":"fin","n":"AI 金融科技與量化研發","tag":"美國 Section 41 研發稅抵免 × 台灣 AI 軟體研發補助與抵減","demo":"台美 AI 風控／量化研發團隊：美國研發薪資申報 Sec. 41，台灣 AI 研發申請補助","ids":["us-irc-41","tw-iia-10-2","tw-iia-10-1","tw-sbir","tw-aplus-early-startup","nsf-sbir-sttr"]}],"programs":{"tw-aplus-rd-center":{"name":"A+企業創新研發淬鍊計畫－企業創新研發布局推動計畫（國內研發中心）","region":"TW","funding_type":"government_grant","amount_usd_or_local":"補助款不超過新臺幣3,000萬元；補助比例≤計畫總經費50%；期程2年","amount_ceiling_usd_est":930000,"deadline_iso":"2026-12-31","status_as_of_2026_11_27":"open","official_url":"https://service.moea.gov.tw/EE514/tw/aiip/527.html"},"tw-iia-10-2":{"name":"產業創新條例第10條之2 前瞻創新研發（25%）／先進製程設備（5%）投資抵減","region":"TW","funding_type":"tax_credit","amount_usd_or_local":"前瞻研發支出25%、先進製程全新設備支出5%抵減當年度營所稅，各以應納稅額30%為限（合併50%）","amount_ceiling_usd_est":null,"deadline_iso":"2027-05-31","status_as_of_2026_11_27":"active_statutory","official_url":"https://law.moea.gov.tw/LawContent.aspx?id=GL001467"},"tw-sbir":{"name":"小型企業創新研發計畫（SBIR）","region":"TW","funding_type":"government_grant","amount_usd_or_local":"Phase 1 上限新臺幣150萬元/6個月；Phase 2 上限600萬元/1年或1,200萬元/2年；Phase 2+ 600萬元/1年","amount_ceiling_usd_est":372000,"deadline_iso":null,"status_as_of_2026_11_27":"open_rolling","official_url":"https://sbir.sme.gov.tw/"},"tx-semiconductor-innovation-fund":{"name":"Texas Semiconductor Innovation Fund (TSIF)","region":"US","funding_type":"government_grant","amount_usd_or_local":"~USD 948 million total appropriations (USD 698M 2023 + USD 250M 2025); grant size negotiated per project","amount_ceiling_usd_est":null,"deadline_iso":null,"status_as_of_2026_11_27":"open_rolling","official_url":"https://gov.texas.gov/business/page/texas-chips-office"},"az-qualified-facility-credit":{"name":"Arizona Qualified Facility Tax Credit","region":"US","funding_type":"tax_credit","amount_usd_or_local":"Refundable credit = lesser of 10% of qualifying capital investment, USD 20k per net new job (USD 30k if investment > USD 2B), or USD 30M per taxpayer per year. Statewide cap USD 125M/yr; 2026: USD 55.1M preapproved, USD 69.9M remaining as of 2026-06-30.","amount_ceiling_usd_est":30000000,"deadline_iso":"2030-12-31","status_as_of_2026_11_27":"open_rolling","official_url":"https://www.azcommerce.com/incentives/qualified-facility-tax-credit/"},"nsf-sbir-sttr":{"name":"NSF SBIR/STTR (America's Seed Fund) - NSF 26-510","region":"US","funding_type":"government_grant","amount_usd_or_local":"Phase I up to USD 305,000; Phase II up to USD 1,250,000; Fast-Track up to USD 1,555,000; up to USD 2M per company; no equity","amount_ceiling_usd_est":2000000,"deadline_iso":"2027-03-04","status_as_of_2026_11_27":"open","official_url":"https://www.nsf.gov/funding/opportunities/small-business-innovation-research-small-business-technology"},"nairr-pilot":{"name":"NAIRR Pilot - Research Resource Requests (AI compute)","region":"US","funding_type":"government_grant","amount_usd_or_local":"In-kind compute/data/model resources; up to 12 months (start-up allocations 3 months)","amount_ceiling_usd_est":null,"deadline_iso":null,"status_as_of_2026_11_27":"open_rolling","official_url":"https://nairrpilot.org/opportunities/allocations"},"us-irc-45x":{"name":"US 45X Advanced Manufacturing Production Credit (post-OBBBA)","region":"US","funding_type":"tax_credit","amount_usd_or_local":"Per-unit credit for eligible components. Full rates for 2026 sales; solar/battery/inverter phase down 75% (2030), 50% (2031), 25% (2032); critical minerals full through 2030 then phase down to 2033; wind components only if sold by 2027-12-31.","amount_ceiling_usd_est":null,"deadline_iso":null,"status_as_of_2026_11_27":"active_statutory","official_url":"https://www.irs.gov/credits-deductions/advanced-manufacturing-production-credit"},"us-irc-48e-storage-firm":{"name":"US 48E Clean Electricity Investment Credit - energy storage & non-wind/solar tech","region":"US","funding_type":"tax_credit","amount_usd_or_local":"Investment tax credit on qualified investment (rate per 48E incl. adders). Storage exempt from OBBBA wind/solar termination.","amount_ceiling_usd_est":null,"deadline_iso":null,"status_as_of_2026_11_27":"active_statutory (wind/solar restricted)","official_url":"https://www.irs.gov/instructions/i3468"},"us-6418-transfer":{"name":"US IRA Elective Pay & Transferability (IRC 6417/6418)","region":"US","funding_type":"tax_credit","amount_usd_or_local":"Eligible clean-energy credits (e.g. 45X, 48E) can be sold for cash to unrelated taxpayers under 6418","amount_ceiling_usd_est":null,"deadline_iso":null,"status_as_of_2026_11_27":"active_statutory","official_url":"https://www.irs.gov/credits-deductions/elective-pay-and-transferability"},"doe-grid-scaled":{"name":"DOE Grid SCALED - Grid Supply Chain Alternatives to Lead Energy Dominance (DE-FOA-0003641)","region":"US","funding_type":"government_grant","amount_usd_or_local":"USD 237 million total; ~70 awards; cooperative agreements; cost share required","amount_ceiling_usd_est":null,"deadline_iso":"2027-02-08","status_as_of_2026_11_27":"open","official_url":"https://simpler.grants.gov/opportunity/f5ae758f-11a7-4897-81c2-553821ff2270"},"doe-edf-title17":{"name":"DOE Energy Dominance Financing (EDF) Title 17 Energy Financing Program (formerly LPO)","region":"US","funding_type":"loan_guarantee","amount_usd_or_local":"Direct loans / loan guarantees sized per project (no published cap on program pages fetched)","amount_ceiling_usd_est":null,"deadline_iso":null,"status_as_of_2026_11_27":"open_rolling","official_url":"https://www.energy.gov/EDF"},"tw-iia-10-1":{"name":"產業創新條例第10條之1 智慧機械／5G／資安／AI／節能減碳 投資抵減","region":"TW","funding_type":"tax_credit","amount_usd_or_local":"全新投資支出交貨當年度5%或三年內3%抵減營所稅；上限當年度應納稅額30%（併用合計50%）","amount_ceiling_usd_est":null,"deadline_iso":"2027-05-31","status_as_of_2026_11_27":"active_statutory","official_url":"https://www.ida.gov.tw/ctlr?PRO=news.NewsView&id=43076"},"nih-parent-sbir-pa27100":{"name":"NIH/CDC/FDA Parent SBIR (R43/R44, Clinical Trial Optional) PA-27-100","region":"US","funding_type":"government_grant","amount_usd_or_local":"Per-award budgets per FOA (not restated on listing page fetched)","amount_ceiling_usd_est":null,"deadline_iso":"2027-01-05","status_as_of_2026_11_27":"open","official_url":"https://seed.nih.gov/small-business-funding/find-funding/sbir-sttr-funding-opportunities"},"barda-baa":{"name":"BARDA Broad Agency Announcement BAA-23-100-SOL-00004 (Amendment 7)","region":"US","funding_type":"procurement_offtake","amount_usd_or_local":"Contracts sized per area of interest (no single cap on solicitation summary)","amount_ceiling_usd_est":null,"deadline_iso":"2028-09-25","status_as_of_2026_11_27":"open_rolling","official_url":"https://sam.gov/workspace/contract/opp/daeb33bc3f284cdd860073dbfe07e21c/view"},"us-irc-41":{"name":"US Section 41 Credit for Increasing Research Activities (Form 6765)","region":"US","funding_type":"tax_credit","amount_usd_or_local":"Statutory % of qualified research expenses; qualified small businesses may elect payroll-tax offset (per IRS Form 6765)","amount_ceiling_usd_est":null,"deadline_iso":null,"status_as_of_2026_11_27":"active_statutory","official_url":"https://www.irs.gov/forms-pubs/about-form-6765"},"tw-biotech-act-credits":{"name":"生技醫藥產業發展條例 租稅優惠（研發25%抵減等）","region":"TW","funding_type":"tax_credit","amount_usd_or_local":"研發支出25%，5年內抵減（每年≤應納稅額50%）；設備投資≥1,000萬元：5%當年或3%三年（≤30%）；股東原始認股20%抵減","amount_ceiling_usd_est":null,"deadline_iso":null,"status_as_of_2026_11_27":"active_statutory","official_url":"https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/profit-seeking-enterprise-income-tax/reward-and-tax-credit/V3e8JwQ"},"dow-sbir-fy27-r2-navy-army":{"name":"DoW (DoD) SBIR/STTR FY27 Release 2 - Navy & Army topics","region":"US","funding_type":"government_grant","amount_usd_or_local":"Topic-specific (e.g., Army ARM27BX02 Phase I cap USD 300,000); Navy 20 SBIR + 4 D2P2 + 15 STTR topics","amount_ceiling_usd_est":null,"deadline_iso":"2027-01-06","status_as_of_2026_11_27":"pre_release","official_url":"https://www.navysbir.us/"},"diu-ers-gauntlet-ii":{"name":"DIU Prize Challenge - Drone Dominance: Extended Range Strike Gauntlet II","region":"US","funding_type":"procurement_offtake","amount_usd_or_local":"Prize challenge leading to prototype/production (20-30 systems by June 2027; >100 within 6-8 months)","amount_ceiling_usd_est":null,"deadline_iso":"2026-12-07","status_as_of_2026_11_27":"open","official_url":"https://www.diu.mil/work-with-us/submit-solution/PROJ00725"},"tw-rd-transformation-alliance":{"name":"提升產業競爭力－研發轉型支持（產業聯盟）","region":"TW","funding_type":"government_grant","amount_usd_or_local":"每案補助上限新臺幣4,000萬元；補助不超過總經費50%","amount_ceiling_usd_est":1240000,"deadline_iso":null,"status_as_of_2026_11_27":"open_until_funds_exhausted","official_url":"https://eii.nat.gov.tw/tiip-net/"},"tw-rd-transformation-individual":{"name":"提升產業競爭力－研發轉型支持（個案補助，限中小企業）","region":"TW","funding_type":"government_grant","amount_usd_or_local":"補助上限新臺幣500萬元；不超過總經費50%","amount_ceiling_usd_est":155000,"deadline_iso":"2026-11-30","status_as_of_2026_11_27":"open_closing_soon","official_url":"https://keid.nat.gov.tw/citdweb/Web/RDBC_About.aspx"},"nasa-sbir-sttr":{"name":"NASA SBIR/STTR Program","region":"US","funding_type":"government_grant","amount_usd_or_local":"Phase I/II awards per NASA solicitation (amounts set in each solicitation)","amount_ceiling_usd_est":null,"deadline_iso":null,"status_as_of_2026_11_27":"per_solicitation","official_url":"https://www.nasa.gov/sbir_sttr/"},"daf-sbir-27bz-r2":{"name":"Department of the Air Force SBIR Specific Topics 27.BZ - Release 2 (AFWERX)","region":"US","funding_type":"government_grant","amount_usd_or_local":"Phase I up to USD 323,000 (\u003c=6 months); Phase II up to USD 2.1M (\u003c=24 months)","amount_ceiling_usd_est":2100000,"deadline_iso":"2027-01-05","status_as_of_2026_11_27":"pre_release","official_url":"https://afwerx.com/get-funded/"},"daf-sttr-27tz-r2":{"name":"Department of the Air Force STTR Specific Topics 27.TZ - Release 2","region":"US","funding_type":"government_grant","amount_usd_or_local":"Phase I up to USD 323,000; Phase II up to USD 2.1M (AFWERX phase caps)","amount_ceiling_usd_est":2100000,"deadline_iso":"2027-01-06","status_as_of_2026_11_27":"pre_release","official_url":"https://afwerx.com/get-funded/"},"tw-aplus-early-startup":{"name":"A+早期新創補助計畫","region":"TW","funding_type":"government_grant","amount_usd_or_local":"2年不超過新臺幣2,000萬元；補助≤總經費50%","amount_ceiling_usd_est":620000,"deadline_iso":"2027-12-31","status_as_of_2026_11_27":"open_rolling","official_url":"https://service.moea.gov.tw/EE514/tw/aiip/596.html"}}};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function usd(n){return 'US$'+Math.round(n).toLocaleString('en-US')}
+function cut(s,n){s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s}
+var FT={government_grant:'政府補助',tax_credit:'稅收抵免',loan_guarantee:'政策融資',procurement_offtake:'政府採購／合約',corporate_esg_fund:'企業 ESG 資金'};
+var pb=document.getElementById('presets');
+D.sectors.forEach(function(s,i){var b=document.createElement('button');b.className='pbtn';b.id='p-'+s.k;
+ b.innerHTML='<span class="no">賽道 0'+(i+1)+'</span>'+esc(s.n)+'<small>'+esc(s.tag)+'</small>';b.onclick=function(){run(s.k)};pb.appendChild(b)});
+function item(p){return '<div class="prog"><b>'+esc(p.name)+'</b><span class="tag'+(p.region==='TW'?' tw':'')+'">'+FT[p.funding_type]+'</span><span class="m">'+esc(cut(p.amount_usd_or_local,120))+'</span><div class="m">'+(p.deadline_iso?'截止／期限：'+p.deadline_iso+' · ':'')+'<a href="'+esc(p.official_url)+'" target="_blank" rel="noopener">官方網址</a></div></div>'}
+function wave(p){if(p.funding_type==='tax_credit'||p.funding_type==='loan_guarantee')return 3;return 2}
+function soon(p){return (p.deadline_iso&&p.deadline_iso<='2027-03-31')||/closing_soon|pre_release/.test(p.status_as_of_2026_11_27||'')}
+var cur=null;
+function run(k){var s=D.sectors.filter(function(x){return x.k===k})[0];cur=s;
+ Array.prototype.forEach.call(document.querySelectorAll('.pbtn'),function(b){b.classList.toggle('on',b.id==='p-'+k)});
+ var ps=s.ids.map(function(i){return D.programs[i]});
+ var tw=ps.filter(function(p){return p.region==='TW'}),us=ps.filter(function(p){return p.region==='US'});
+ var cap=ps.reduce(function(a,p){return a+(p.amount_ceiling_usd_est||0)},0),unc=ps.filter(function(p){return !p.amount_ceiling_usd_est}).length;
+ document.getElementById('pocTitle').textContent='Live POC：'+s.n;
+ document.getElementById('pocDemo').textContent='示範情境：'+s.demo;
+ document.getElementById('kCount').textContent=ps.length+' 項';
+ document.getElementById('kSplit').textContent='台灣 '+tw.length+' 項 × 美國 '+us.length+' 項，全部附官方網址。';
+ document.getElementById('kCap').textContent=cap?usd(cap):'—';
+ document.getElementById('kUnc').textContent=unc+' 項';
+ document.getElementById('listTW').innerHTML=tw.map(item).join('');
+ document.getElementById('listUS').innerHTML=us.map(item).join('');
+ var w1=ps.filter(soon),w2=ps.filter(function(p){return wave(p)===2}),w3=ps.filter(function(p){return wave(p)===3});
+ function wl(a,f){return a.length?a.map(function(p){return '<div class="w">'+esc(cut(p.name,70))+' <span>'+f(p)+'</span></div>'}).join(''):'<div class="w"><span>此賽道目前以滾動受理為主，隨時可送件</span></div>'}
+ document.getElementById('w1').innerHTML=wl(w1,function(p){return p.deadline_iso?'截止 '+p.deadline_iso:'即將開放'});
+ document.getElementById('w2').innerHTML=wl(w2,function(p){return p.amount_ceiling_usd_est?'上限約 '+usd(p.amount_ceiling_usd_est):'依公告核定'});
+ document.getElementById('w3').innerHTML=wl(w3,function(p){return p.amount_ceiling_usd_est?'上限約 '+usd(p.amount_ceiling_usd_est):'依支出比例／無固定上限'});
+ var def=Math.max(cap,1000000);setAmt(Math.min(def,20000000));
+}
+function fee(a){var lo=Math.min(a,2e6)*0.15+Math.max(a-2e6,0)*0.10,hi=Math.min(a,2e6)*0.20+Math.max(a-2e6,0)*0.12;return[lo,hi]}
+function setAmt(a){document.getElementById('amt').value=a;document.getElementById('rng').value=a;var f=fee(a);
+ document.getElementById('feeOut').innerHTML='<div class="big" style="font-size:24px">'+usd(f[0])+' – '+usd(f[1])+'</div><p>Tier 2 成功費（核准金額 '+usd(a)+'）＋ Tier 1 架構書 US$3,000–5,000</p>'}
+document.getElementById('amt').oninput=function(e){setAmt(+e.target.value||0)};
+document.getElementById('rng').oninput=function(e){setAmt(+e.target.value)};
+run('ai');
+</script>
 </body></html>

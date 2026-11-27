@@ -29,9 +29,10 @@ The server runs over stdio (node server.js) or as an HTTP JSON API (node server.
 id, name, category, funding_type (government_grant|tax_credit|corporate_esg_fund|procurement_offtake|loan_guarantee), jurisdiction, sponsor_org, amount_usd_or_local, deadline_or_window, deadline_iso, status_as_of_2026_11_27, eligibility_summary, required_docs_checklist, official_url, source_verified_date, co_funding_ratio, requires_live_pitch, stacking_layer, cost_basis
 
 ## Pricing: Upfront Advisory/Prep Fee + Disbursed Tranche %
-- US$29 Starter Intel (1 industry)
-- US$99 Full 8-Industry DB + MCP/API
-- US$1,000 upfront AI Application & Filing Prep Kit per program
+- Tier 1: US$3,000-5,000 per project, Taiwan x US Stacking & Compliance Blueprint (AI-generated)
+- Tier 2: 15-20% success fee on approved amount (10-12% on the portion above US$2M); US federal awards: paid from the company's own funds, never charged to the federal award (2 CFR 200.459(a))
+- Tier 3: Enterprise AI Agent (MCP) & channel API, annual contract
+- Focus: Taiwan x US, 6 golden sectors; operated 100% by AI agents, zero human employees
 - Optional success/milestone fee: 5-10% tiered on each disbursed tranche (10% up to US$500K, 5% above), under a separate signed agreement
 - US federal awards: the success fee is a client self-funded milestone/compliance-management fee and is never charged to the federal award (2 CFR 200.459). US tax-credit work is fixed-fee only.
 
