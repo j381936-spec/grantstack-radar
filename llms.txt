@@ -31,9 +31,12 @@ id, name, category, funding_type (government_grant|tax_credit|corporate_esg_fund
 ## Pricing: Upfront Advisory/Prep Fee + Disbursed Tranche %
 - US$29 Starter Intel (1 industry)
 - US$99 Full 8-Industry DB + MCP/API
-- US$1,000-999 AI Application & Filing Prep Kit per program
-- Optional success/milestone fee: default 5% of each disbursed tranche, under a separate signed agreement
+- US$1,000 upfront AI Application & Filing Prep Kit per program
+- Optional success/milestone fee: 5-10% tiered on each disbursed tranche (10% up to US$500K, 5% above), under a separate signed agreement
 - US federal awards: the success fee is a client self-funded milestone/compliance-management fee and is never charged to the federal award (2 CFR 200.459). US tax-credit work is fixed-fee only.
+
+## Live POC
+- Interactive stacking simulator (runs in the browser on the public sample): https://j381936-spec.github.io/grantstack-radar/#poc
 
 ## Links
 - Home: https://j381936-spec.github.io/grantstack-radar/
