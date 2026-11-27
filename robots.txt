@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://j381936-spec.github.io/grantstack-radar/sitemap.xml
