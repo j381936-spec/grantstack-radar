@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="GrantStack Radar 示範：台美補助資格評估報告與申請準備包。不會扣款，不是正式結帳。">
+  <title>GrantStack Radar — 示範</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      document.documentElement.lang = localStorage.getItem("gsr_demo_v2_lang") === "en" ? "en" : "zh-Hant";
+    })();
+  </script>
+</head>
+<body data-page="landing">
+  <div id="demo-banner" class="demo-banner" role="status">
+    <span class="i-zh">DEMO — 不會扣款、未接真金流，這不是正式結帳。<span>僅供示範。</span></span>
+    <span class="i-en">DEMO — no real payment, no charges, not a live checkout. <span>Sample data only.</span></span>
+  </div>
+
+  <nav class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#12233a"></rect>
+          <circle cx="16" cy="16" r="9.5" stroke="#d4a44a" stroke-width="1.25" fill="none" opacity="0.35"></circle>
+          <circle cx="16" cy="16" r="6" stroke="#d4a44a" stroke-width="1.25" fill="none" opacity="0.7"></circle>
+          <circle cx="16" cy="16" r="2.2" fill="#d4a44a"></circle>
+          <path d="M16 16 L24.5 8.5" stroke="#d4a44a" stroke-width="1.25" stroke-linecap="round" fill="none"></path>
+        </svg>
+        <span class="brand-name">GrantStack <small>Radar</small></span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-hide" href="#how"><span class="i-zh">運作方式</span><span class="i-en">How it works</span></a>
+        <a class="nav-hide" href="#preview"><span class="i-zh">範例報告</span><span class="i-en">Sample report</span></a>
+        <a class="nav-hide" href="#pricing"><span class="i-zh">價格</span><span class="i-en">Pricing</span></a>
+        <a class="nav-hide" href="#faq"><span class="i-zh">常見問題</span><span class="i-en">FAQ</span></a>
+        <button type="button" class="lang-btn" id="lang-toggle">EN</button>
+        <a class="btn btn-gold" href="checkout.html"><span class="i-zh">開始示範</span><span class="i-en">Start demo</span></a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="hero-kicker"><span class="i-zh">台灣 × 美國補助比對 · 靜態示範</span><span class="i-en">Taiwan × US grant matching · static demo</span></p>
+      <h1><span class="i-zh">把台美補助資格，整理成一份有來源的報告</span><span class="i-en">A source-cited eligibility report for Taiwan × US programs</span></h1>
+      <p class="lede"><span class="i-zh">依公司所在地、產業與階段，比對已查證的台灣與美國計畫，列出資格重點、截止日與官方連結。價格一次付清，沒有成功抽成。</span><span class="i-en">Match a company’s location, sector and stage against verified Taiwan and US programs. Each entry includes eligibility notes, deadlines and the official URL. Fixed, one-time prices — no success fee.</span></p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="checkout.html"><span class="i-zh">開始示範結帳</span><span class="i-en">Start the demo checkout</span></a>
+        <a class="btn btn-ghost" href="#pricing"><span class="i-zh">看商品與價格</span><span class="i-en">See products and pricing</span></a>
+      </div>
+      <p class="hero-note"><span class="i-zh">此頁為靜態示範，不會開立帳戶，也不會向任何支付機構送出資料。</span><span class="i-en">This page is a static demo. It does not create an account or send data to a payment processor.</span></p>
+    </div>
+  </header>
+
+  <div class="trust">
+    <div class="wrap">
+      <ul>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#b8892c" stroke-width="1.5"/><path d="M6.5 10.2 L8.8 12.6 L13.6 7.4" fill="none" stroke="#12233a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="i-zh">每筆計畫附官方來源連結</span><span class="i-en">Official sources cited for every program</span>
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#b8892c" stroke-width="1.5"/><path d="M6.5 10.2 L8.8 12.6 L13.6 7.4" fill="none" stroke="#12233a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="i-zh">41 筆已查證的台灣 × 美國計畫</span><span class="i-en">41 verified Taiwan × US programs</span>
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#b8892c" stroke-width="1.5"/><path d="M6.5 10.2 L8.8 12.6 L13.6 7.4" fill="none" stroke="#12233a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="i-zh">資料查證日 2026-11-28</span><span class="i-en">Source verified date 28 Nov 2026</span>
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="#b8892c" stroke-width="1.5"/><path d="M6.5 10.2 L8.8 12.6 L13.6 7.4" fill="none" stroke="#12233a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="i-zh">固定價格，沒有成功抽成</span><span class="i-en">Fixed price, no success fee</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="sec-kicker"><span class="i-zh">運作方式</span><span class="i-en">How it works</span></p>
+      <h2><span class="i-zh">三步走完這次示範</span><span class="i-en">Three steps in this demo</span></h2>
+      <p class="sec-lead"><span class="i-zh">示範把結帳與報告放在同一個流程裡。正式商品的交付時程與審閱條件寫在價格與常見問題。</span><span class="i-en">The demo runs checkout and the report in one flow. Delivery timing and review conditions for the paid products are stated in pricing and the FAQ.</span></p>
+      <div class="steps">
+        <article class="step-card">
+          <div class="step-num">1</div>
+          <h3><span class="i-zh">選商品、核對公司資料</span><span class="i-en">Choose a product and confirm company details</span></h3>
+          <p><span class="i-zh">示範已預填一間標示為「範例資料」的虛構公司，你也可以改填後再往下。</span><span class="i-en">A fictional company, clearly labeled as sample data, is prefilled. You can edit the fields before continuing.</span></p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">2</div>
+          <h3><span class="i-zh">模擬付款</span><span class="i-en">Simulate payment</span></h3>
+          <p><span class="i-zh">沒有信用卡欄位，不會向支付機構送出資料，也不會扣款。</span><span class="i-en">There are no card fields. Nothing is sent to a payment processor, and nothing is charged.</span></p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">3</div>
+          <h3><span class="i-zh">立即在瀏覽器產生報告</span><span class="i-en">Generate the report in the browser</span></h3>
+          <p><span class="i-zh">依 41 筆資料庫比對後顯示報告。正式的資格評估報告標示於 48 小時內交付；完整申請準備包為草稿級，交付前須經賣方審閱。</span><span class="i-en">The report is matched against the 41-program database on this page. The paid eligibility report is described as delivery within 48 hours; the prep pack is draft-grade and reviewed by the seller before delivery.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="preview" class="preview-sec">
+    <div class="wrap">
+      <p class="sec-kicker"><span class="i-zh">範例報告</span><span class="i-en">Sample report</span></p>
+      <h2><span class="i-zh">同一套比對邏輯，先看報告長什麼樣子</span><span class="i-en">The same matcher, shown as a report preview</span></h2>
+      <p class="sec-lead"><span class="i-zh">以下預覽用的是標示為範例資料的虛構公司，並即時讀取本示範的 41 筆資料庫，不是另外編出來的數字。</span><span class="i-en">This preview uses the labeled fictional sample company and reads the same 41-program database. The counts are not invented separately.</span></p>
+      <div class="preview-frame">
+        <div class="preview-bar">
+          <span><span class="i-zh">示範預覽</span><span class="i-en">Demo preview</span></span>
+          <span class="sample-tag"><span class="i-zh">範例資料／虛構公司</span><span class="i-en">Sample data / fictional company</span></span>
+        </div>
+        <div class="preview-body">
+          <p class="preview-meta" id="preview-meta">…</p>
+          <div class="preview-grid" id="preview-grid"></div>
+          <div class="preview-foot">
+            <p id="preview-count" class="preview-meta" style="margin:0"></p>
+            <a class="btn btn-navy" href="checkout.html"><span class="i-zh">產生完整示範報告</span><span class="i-en">Generate the full demo report</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <p class="sec-kicker"><span class="i-zh">價格</span><span class="i-en">Pricing</span></p>
+      <h2><span class="i-zh">兩項一次付清的商品，沒有成功費</span><span class="i-en">Two one-time products, no success fee</span></h2>
+      <p class="sec-lead"><span class="i-zh">價格以美元標示。賣方為【台灣公司名稱】（名稱待補）。此示範不會收款。</span><span class="i-en">Prices are in US dollars. The seller is 【台灣公司名稱】 (name to be confirmed). This demo does not collect payment.</span></p>
+      <div class="price-grid">
+        <article class="price-card">
+          <h3><span class="i-zh">台美補助資格評估報告</span><span class="i-en">Eligibility Report</span></h3>
+          <p class="price-amt">US$990<small></small></p>
+          <p class="price-cadence"><span class="i-zh">一次付清 · 固定價格</span><span class="i-en">One-time · fixed price</span></p>
+          <ul>
+            <li><span class="i-zh">依所在地、產業與階段比對資料庫中的計畫</span><span class="i-en">Matches programs by location, sector and stage</span></li>
+            <li><span class="i-zh">資格摘要、風險標示與官方來源連結</span><span class="i-en">Eligibility notes, risk flags and official source links</span></li>
+            <li><span class="i-zh">示範為即時產生；正式商品標示於 48 小時內交付</span><span class="i-en">Instant in this demo; the paid product is described as delivery within 48 hours</span></li>
+          </ul>
+          <a class="btn btn-ghost-dark" href="checkout.html?product=eligibility_990"><span class="i-zh">以此商品開始示範</span><span class="i-en">Start demo with this product</span></a>
+        </article>
+        <article class="price-card featured">
+          <span class="badge"><span class="i-zh">最完整</span><span class="i-en">Most complete</span></span>
+          <h3><span class="i-zh">完整申請準備包</span><span class="i-en">Application Prep Pack</span></h3>
+          <p class="price-amt">US$4,900</p>
+          <p class="price-cadence"><span class="i-zh">一次付清 · 固定價格</span><span class="i-en">One-time · fixed price</span></p>
+          <ul>
+            <li><span class="i-zh">含資格評估報告的全部內容</span><span class="i-en">Includes everything in the eligibility report</span></li>
+            <li><span class="i-zh">外加申請準備草稿大綱（檢核表、文件清單、送件順序建議）</span><span class="i-en">Plus a draft-grade outline (checklist, document list, suggested filing sequence)</span></li>
+            <li><span class="i-zh">示範為即時產生大綱；正式商品為草稿級，交付前須經賣方審閱</span><span class="i-en">The outline is generated instantly in this demo; the paid product is draft-grade and reviewed by the seller before delivery</span></li>
+          </ul>
+          <a class="btn btn-gold" href="checkout.html?product=prep_4900"><span class="i-zh">以此商品開始示範</span><span class="i-en">Start demo with this product</span></a>
+        </article>
+      </div>
+      <p class="fee-note"><span class="i-zh">兩項都是固定價格，不以核准、撥款或抵減金額為條件，也不是成功費。</span><span class="i-en">Both prices are fixed. They are not contingent on an award, disbursement or credit, and they are not a success fee.</span></p>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <p class="sec-kicker"><span class="i-zh">比較</span><span class="i-en">Compare</span></p>
+      <h2><span class="i-zh">兩項商品包含什麼</span><span class="i-en">What each product includes</span></h2>
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th><span class="i-zh">項目</span><span class="i-en">Item</span></th>
+              <th><span class="i-zh">資格評估報告 US$990</span><span class="i-en">Eligibility Report US$990</span></th>
+              <th class="hi"><span class="i-zh">完整申請準備包 US$4,900</span><span class="i-en">Application Prep Pack US$4,900</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="i-zh">計畫比對與官方來源</span><span class="i-en">Program matching and official sources</span></td>
+              <td class="yes">✓</td>
+              <td class="yes hi">✓</td>
+            </tr>
+            <tr>
+              <td><span class="i-zh">資格摘要與風險標示</span><span class="i-en">Eligibility notes and risk flags</span></td>
+              <td class="yes">✓</td>
+              <td class="yes hi">✓</td>
+            </tr>
+            <tr>
+              <td><span class="i-zh">申請準備草稿大綱</span><span class="i-en">Draft application-prep outline</span></td>
+              <td class="no">—</td>
+              <td class="yes hi">✓</td>
+            </tr>
+            <tr>
+              <td><span class="i-zh">成功抽成</span><span class="i-en">Success fee</span></td>
+              <td><span class="i-zh">無</span><span class="i-en">None</span></td>
+              <td class="hi"><span class="i-zh">無</span><span class="i-en">None</span></td>
+            </tr>
+            <tr>
+              <td><span class="i-zh">示範交付</span><span class="i-en">Demo delivery</span></td>
+              <td><span class="i-zh">即時（瀏覽器）</span><span class="i-en">Instant (in browser)</span></td>
+              <td class="hi"><span class="i-zh">即時（瀏覽器）</span><span class="i-en">Instant (in browser)</span></td>
+            </tr>
+            <tr>
+              <td><span class="i-zh">正式交付（標示）</span><span class="i-en">Paid delivery (as described)</span></td>
+              <td><span class="i-zh">48 小時內</span><span class="i-en">Within 48 hours</span></td>
+              <td class="hi"><span class="i-zh">草稿級，賣方審閱後交付</span><span class="i-en">Draft-grade, after seller review</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq-sec">
+    <div class="wrap">
+      <p class="sec-kicker"><span class="i-zh">常見問題</span><span class="i-en">FAQ</span></p>
+      <h2><span class="i-zh">示範範圍與合規說明</span><span class="i-en">Scope and compliance notes</span></h2>
+      <div class="faq-list">
+        <details class="faq">
+          <summary><span class="i-zh">這是正式結帳嗎？會扣款嗎？</span><span class="i-en">Is this a live checkout? Will I be charged?</span></summary>
+          <p><span class="i-zh">不是。這是靜態示範，沒有帳戶系統，也沒有信用卡欄位，不會向任何支付機構送出資料，也不會扣款。</span><span class="i-en">No. This is a static demo. There is no account system and no card field. Nothing is sent to a payment processor, and nothing is charged.</span></p>
+        </details>
+        <details class="faq">
+          <summary><span class="i-zh">為什麼是一次付清，不是訂閱？</span><span class="i-en">Why is this a one-time fee instead of a subscription?</span></summary>
+          <p><span class="i-zh">兩項都是針對單次交付的報告或準備包報價，以美元一次付清，不是按月或按年訂閱。</span><span class="i-en">Both products are priced as a one-time deliverable in US dollars, not as a monthly or annual subscription.</span></p>
+        </details>
+        <details class="faq">
+          <summary><span class="i-zh">有沒有成功費或依核准金額抽成？</span><span class="i-en">Is there a success fee or a cut of any award?</span></summary>
+          <p><span class="i-zh">沒有。費用為固定價格，不以核准、撥款或抵減金額為條件，也不是成功費。</span><span class="i-en">No. Fees are fixed. They are not contingent on an award, disbursement or credit amount, and they are not a success fee.</span></p>
+        </details>
+        <details class="faq">
+          <summary><span class="i-zh">能保證拿到補助嗎？這是法律或稅務意見嗎？</span><span class="i-en">Do you guarantee an award? Is this legal or tax advice?</span></summary>
+          <p><span class="i-zh">不能，也不是。報告僅供資訊參考，不構成法律、稅務、會計、投資或財務建議，也不保證任何補助、稅抵免、融資或合約會被核准。本服務不是代為準備或簽署美國稅務申報（參照 Treasury Circular 230）。送件與申報須由客戶自行向主管機關提出，並以官方網址最新公告為準。</span><span class="i-en">No, and no. Reports are for information only. They are not legal, tax, accounting, investment or financial advice, and they do not guarantee that any grant, tax credit, financing or contract will be awarded. This is not tax-return preparation or signing (see Treasury Circular 230). The customer must submit filings themselves and re-check the official URL.</span></p>
+        </details>
+        <details class="faq">
+          <summary><span class="i-zh">這些費用可以列入美國聯邦獎助成本，或用來抽成聯邦合約嗎？</span><span class="i-en">Can these fees be charged to a US federal award, or used as a contingent fee on a federal contract?</span></summary>
+          <p><span class="i-zh">不行。此類固定費用不得列為美國聯邦補助的可報銷成本，也不得以聯邦補助款支付（參照 2 CFR § 200.459）。就美國聯邦採購合約，不得以或有費用聘人爭取或取得合約（參照 FAR 52.203-5）。</span><span class="i-en">No. These fixed fees must not be charged to, budgeted in, or used as cost-share for a US federal award (see 2 CFR § 200.459). For US federal procurement contracts, contingent fees to obtain a contract are restricted (see FAR 52.203-5).</span></p>
+        </details>
+        <details class="faq">
+          <summary><span class="i-zh">資料從哪裡來？覆蓋哪些地區？</span><span class="i-en">Where does the data come from, and what geography is covered?</span></summary>
+          <p><span class="i-zh">示範報告依 2026-11-28 匯出的 41 筆已查證資料庫產生，範圍為台灣與美國（含聯邦，以及資料庫中已收錄的德州、亞利桑那州計畫）。這不是完整清單，也可能已過時。每筆都附官方來源與查證日。</span><span class="i-en">The demo report is generated from a 41-program database exported on 28 Nov 2026, covering Taiwan and the United States (federal, plus Texas and Arizona programs already in the database). It is not a complete inventory and may be out of date. Every entry includes an official source and a verified date.</span></p>
+        </details>
+        <details class="faq">
+          <summary><span class="i-zh">賣方是誰？</span><span class="i-en">Who is the seller?</span></summary>
+          <p><span class="i-zh">賣方為【台灣公司名稱】（名稱待補）。此示範不代表已開放正式銷售。</span><span class="i-en">The seller is 【台灣公司名稱】 (name to be confirmed). This demo does not mean paid sales are open.</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <h2><span class="i-zh">用範例公司走一遍結帳與報告</span><span class="i-en">Walk through checkout and the report with the sample company</span></h2>
+      <p class="sec-lead"><span class="i-zh">資料已預填並標示為範例／虛構。全程不會扣款。</span><span class="i-en">The intake is prefilled and labeled as sample / fictional data. Nothing will be charged.</span></p>
+      <a class="btn btn-gold" href="checkout.html"><span class="i-zh">開始示範</span><span class="i-en">Start the demo</span></a>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="wrap">
+      <p>GrantStack Radar · DEMO · <span class="i-zh">非正式網站。不是法律或稅務意見，也不保證核准。</span><span class="i-en">Not a live site. Not legal or tax advice, and no award is guaranteed.</span></p>
+      <p><a href="#faq"><span class="i-zh">常見問題與合規說明</span><span class="i-en">FAQ and compliance</span></a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
