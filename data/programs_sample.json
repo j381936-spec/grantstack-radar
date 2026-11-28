@@ -4,75 +4,32 @@
     "version": "v1",
     "generated": "2026-11-27",
     "timezone": "Asia/Taipei",
-    "record_count": 16,
-    "categories": {
-      "circular_esg": "Circular Economy, Waste-to-Fuel & Corporate ESG Mandatory-Spend",
-      "us_manufacturing_infra": "US Engineering, Advanced Manufacturing, Chips & Infrastructure (incl. Taiwan manufacturing upgrade)",
-      "ai_semis_deeptech": "AI Infrastructure, Compute, Semiconductors & Deep-Tech",
-      "energy_grid_storage": "Energy Transition, Grid, Storage & Clean Power",
-      "biotech_medtech": "Biotech, Precision Medicine, Oncology/Radiopharma & MedTech",
-      "defense_dualuse": "Defense, Aerospace, Robotics & Dual-Use",
-      "fintech_green_finance": "Quant Finance, FinTech, Tokenization, RegTech & Green Finance",
-      "quantum_robotics_minerals": "Quantum, Robotics/Physical AI, Critical Minerals & Next-Gen Comms"
+    "scope": "Taiwan x United States only",
+    "sample_filtered_on": "2026-11-28",
+    "record_count": 7,
+    "industries": {
+      "ai_semiconductors": "AI & Semiconductors",
+      "energy_storage_ira": "Energy, Storage & IRA Clean Energy",
+      "biotech_medtech": "Biotech & MedTech",
+      "us_engineering_reshoring_defense": "US Engineering, Reshoring & Defense",
+      "space_robotics_quantum": "Space, Robotics & Quantum",
+      "ai_finance_quant_rd": "AI Finance & Quant R&D"
     },
-    "counts_by_category": {
-      "circular_esg": 8,
-      "us_manufacturing_infra": 8,
-      "ai_semis_deeptech": 9,
-      "energy_grid_storage": 7,
-      "biotech_medtech": 5,
-      "defense_dualuse": 5,
-      "fintech_green_finance": 7,
-      "quantum_robotics_minerals": 6
+    "counts_by_industry": {
+      "ai_semiconductors": 1,
+      "energy_storage_ira": 2,
+      "biotech_medtech": 1,
+      "us_engineering_reshoring_defense": 2,
+      "space_robotics_quantum": 1,
+      "ai_finance_quant_rd": 0
     },
     "fx_assumption_for_ceiling_estimates_only": {
       "USD": 1.0,
-      "EUR": 1.08,
-      "GBP": 1.27,
-      "SGD": 0.74,
-      "HKD": 0.128,
-      "JPY": 0.0067,
-      "TWD": 0.031,
-      "AUD": 0.65,
-      "AED": 0.272
+      "TWD": 0.031
     },
     "disclaimer": "Information only; not legal, tax or investment advice; no award is guaranteed. Re-check official_url before applying. USD ceilings use indicative FX.",
+    "note": "Public sample of 7 Taiwan and United States programs from the 2026-11-27 site snapshot, filtered on 2026-11-28 to the current Taiwan x United States scope. This is not a complete inventory.",
     "excluded_checked_2026_11_27": [
-      {
-        "name": "EU LIFE-2026-SAP-ENV-ENVIRONMENT Circular Economy & Zero Pollution (EUR 79M)",
-        "reason": "Closed 2026-09-22",
-        "url": "https://cinea.ec.europa.eu/life-calls-proposals-2026_en"
-      },
-      {
-        "name": "CETPartnership Joint Call 2026",
-        "reason": "Stage 1 pre-proposals closed 2026-10-08; Stage 2 invite-only",
-        "url": "https://cetpartnership.eu/calls/joint-call-2026/"
-      },
-      {
-        "name": "Breakthrough Energy Fellows Cohort 7",
-        "reason": "Applications closed 2026-11-02",
-        "url": "https://apply.breakthroughenergy.org/"
-      },
-      {
-        "name": "Amazon Climate Pledge Velocity (2027 cohort)",
-        "reason": "Applications closed 2026-11-06",
-        "url": "https://www.theclimatepledge.com/us/en/joint-action/velocity"
-      },
-      {
-        "name": "Frontier Quebec Surficial Mineralization Hub RFP",
-        "reason": "Pre-applications closed 2026-05-26",
-        "url": "https://frontierclimate.com/assets/quebec-sm-hub-rfp.pdf"
-      },
-      {
-        "name": "European Defence Fund 2026 calls",
-        "reason": "Closed 2026-09-29; EDF 2027 work programme not yet published",
-        "url": "https://eudis.europa.eu/eudis-tracks/sme-calls_en"
-      },
-      {
-        "name": "NATO DIANA 2027 Challenge Programme",
-        "reason": "Closed 2026-07-03",
-        "url": "https://proposals.diana.tech/"
-      },
       {
         "name": "DoW SBIR/STTR FY27 Release 1",
         "reason": "Closed 2026-11-25",
@@ -82,11 +39,6 @@
         "name": "DIU Commercial Solutions Openings",
         "reason": "Zero open CSOs on 2026-11-27",
         "url": "https://www.diu.mil/work-with-us/open-solicitations"
-      },
-      {
-        "name": "UK Defence Innovation Security Open Call 2026 Cycle 2 (Stage 1)",
-        "reason": "Stage 1 closed 2026-10-29; Stage 2 invite-only",
-        "url": "https://www.gov.uk/government/publications/competition-document-ukdi-security-open-call-2026-cycle-2/competition-document-security-open-call-2026-cycle-2"
       },
       {
         "name": "DoD Office of Strategic Capital direct loans",
@@ -107,21 +59,6 @@
         "name": "ARPA-H SBIR/STTR BAA (FY26)",
         "reason": "Solution summaries closed 2026-07-17",
         "url": "https://arpa-h.gov/explore-funding/sbir"
-      },
-      {
-        "name": "MAS FSTI 3.0",
-        "reason": "Closed end-March 2026; replaced by FSTI 4.0 (included)",
-        "url": "https://www.mas.gov.sg/schemes-and-initiatives/fsti-scheme"
-      },
-      {
-        "name": "HK Green & Sustainable Fintech PoC Funding Support Scheme",
-        "reason": "Last window 2024-06-28 to 2024-09-20; no 2026 round",
-        "url": "https://www.fstb.gov.hk/fsb/en/business/funding_schemes/GreenSustainableFintechPoCFundingSupportScheme.html"
-      },
-      {
-        "name": "DIFC FinTech Hive accelerator",
-        "reason": "No published 2026/2027 intake",
-        "url": "https://www.innovationhub.difc.ae/accelerators"
       },
       {
         "name": "數位產業署 115年 AI創新服務研發補助計畫",
@@ -149,11 +86,6 @@
         "url": "https://www.irs.gov/pub/irs-drop/n-25-42.pdf"
       },
       {
-        "name": "EU CRMA Strategic Projects 3rd call",
-        "reason": "Not yet launched; dates unannounced",
-        "url": "https://single-market-economy.ec.europa.eu/calls-expression-interest/call-applications-strategic-projects-under-critical-raw-materials-act_en"
-      },
-      {
         "name": "DOE Grid Resilience Formula Grants (DE-FOA-0002736)",
         "reason": "Open but States/Indian Tribes only (not company-eligible)",
         "url": "https://www.energy.gov/"
@@ -162,103 +94,14 @@
         "name": "國科會116年度第1期產學合作研究計畫",
         "reason": "Open to 2027-01-13 but applicant must be a university/research institute (company is partner only)",
         "url": "https://www.nstc.gov.tw/spu/ch/detail/e1978126-92a7-4e3f-a832-1c9d70f30427"
-      },
-      {
-        "name": "Google/Microsoft/Nucor clean-electricity demand aggregation",
-        "reason": "RFI only — not a funding or offtake RFP",
-        "url": "https://nucor.com/news/?article=google-microsoft-and-nucor-announce-a-new-initiative-to-aggregate-demand-to-scale-the-adoption-of-advanced-clean-electricity-technologies-122588"
       }
-    ],
-    "note": "Free sample (16 of 55). Full DB: purchase GrantStack Radar Full DB + MCP."
+    ]
   },
   "programs": [
     {
-      "id": "eu-if26-nzt",
-      "name": "EU Innovation Fund 2026 Net-Zero Technologies Call (IF26 NZT)",
-      "category": "circular_esg",
-      "funding_type": "government_grant",
-      "jurisdiction": "European Union (EU/EEA)",
-      "region": "EU",
-      "sponsor_org": "European Commission DG CLIMA / CINEA",
-      "amount_usd_or_local": "EUR 3.3 billion call budget; topics: large-scale (CAPEX >EUR100M), small/medium (EUR2.5-100M), clean-tech manufacturing & critical raw materials (>EUR2.5M), pilots (>EUR2.5M)",
-      "amount_ceiling_usd_est": null,
-      "currency": "EUR",
-      "deadline_or_window": "Planned opening 2026-12-03; planned closure April 2027 (exact day in call text on Funding & Tenders Portal)",
-      "deadline_iso": "2027-04-30",
-      "deadline_is_estimate": true,
-      "opens_iso": "2026-12-03",
-      "status_as_of_2026_11_27": "announced_opening_2026-12-03",
-      "eligibility_summary": "Innovative decarbonisation, clean-tech manufacturing and critical-raw-material projects in EU/EEA with CAPEX >= EUR 2.5M; scored on innovation, GHG avoidance, maturity, replicability, cost efficiency.",
-      "required_docs_checklist": [
-        "Application form (Funding & Tenders Portal)",
-        "GHG emission avoidance calculation",
-        "Financial model & CAPEX/OPEX",
-        "Maturity evidence (permits, offtake, financing LOIs)",
-        "Business & replicability plan",
-        "Knowledge-sharing plan"
-      ],
-      "official_url": "https://climate.ec.europa.eu/areas-action/eu-funding-climate-action/innovation-fund/calls-proposals/if26-nzt-call_en",
-      "source_notes": "Budget per CINEA news 2026-11-17: https://cinea.ec.europa.eu/news-events/news/registrations-open-innovation-fund-2026-info-days-2026-11-17_en",
-      "co_funding_ratio": "Grant covers part of relevant costs; client funds remainder (rate per call text)",
-      "requires_live_pitch": false,
-      "stacking_layer": "C",
-      "cost_basis": "capex_opex_relevant_costs",
-      "entity_location_required": [
-        "EU",
-        "EEA"
-      ],
-      "guvalue_fit": [
-        "PSD (EU circular light-oil plant)",
-        "Ocean Plus"
-      ],
-      "source_verified_date": "2026-11-27",
-      "live_pitch_note": "",
-      "category_label": "Circular Economy, Waste-to-Fuel & Corporate ESG Mandatory-Spend"
-    },
-    {
-      "id": "frontier-cdr-offtake",
-      "name": "Frontier Carbon Removal Offtakes, Prepurchases & R&D Grants",
-      "category": "circular_esg",
-      "funding_type": "procurement_offtake",
-      "jurisdiction": "Global",
-      "region": "GLOBAL",
-      "sponsor_org": "Frontier (advance market commitment buyers)",
-      "amount_usd_or_local": "Frontier RFP anticipates 'several hundreds of millions of dollars in offtakes'; multi-year pay-on-delivery agreements",
-      "amount_ceiling_usd_est": null,
-      "currency": "USD",
-      "deadline_or_window": "Rolling: offtakes reviewed/purchased on a regular rolling basis; 2026 prepurchases & R&D grants reviewed on rolling basis",
-      "deadline_iso": null,
-      "status_as_of_2026_11_27": "open_rolling",
-      "eligibility_summary": "Permanent CDR suppliers able to deliver tens of thousands of tons in 2-5 years (preference 2026/2027) that pass Frontier criteria.",
-      "required_docs_checklist": [
-        "Expression of interest",
-        "Techno-economic analysis (if invited)",
-        "MRV / permanence documentation",
-        "Delivery schedule & price per ton",
-        "Team & partner commitments"
-      ],
-      "official_url": "https://frontierclimate.com/apply/offtake",
-      "source_notes": "Rolling status: https://frontierclimate.com/apply",
-      "co_funding_ratio": "0% (buyer pays per delivered ton; revenue, not cost-share)",
-      "requires_live_pitch": false,
-      "stacking_layer": "D",
-      "cost_basis": "revenue_offtake",
-      "entity_location_required": [
-        "GLOBAL"
-      ],
-      "guvalue_fit": [
-        "PSD (only if a permanent-CDR co-product exists)"
-      ],
-      "source_verified_date": "2026-11-27",
-      "live_pitch_note": "",
-      "opens_iso": null,
-      "deadline_is_estimate": false,
-      "category_label": "Circular Economy, Waste-to-Fuel & Corporate ESG Mandatory-Spend"
-    },
-    {
       "id": "az-qualified-facility-credit",
       "name": "Arizona Qualified Facility Tax Credit",
-      "category": "us_manufacturing_infra",
+      "category": "us_engineering_reshoring_defense",
       "funding_type": "tax_credit",
       "jurisdiction": "United States - Arizona",
       "region": "US",
@@ -294,12 +137,12 @@
       "live_pitch_note": "",
       "opens_iso": null,
       "deadline_is_estimate": false,
-      "category_label": "US Engineering, Advanced Manufacturing, Chips & Infrastructure (incl. Taiwan manufacturing upgrade)"
+      "category_label": "US Engineering, Reshoring & Defense"
     },
     {
       "id": "us-irc-45x",
       "name": "US 45X Advanced Manufacturing Production Credit (post-OBBBA)",
-      "category": "us_manufacturing_infra",
+      "category": "us_engineering_reshoring_defense",
       "funding_type": "tax_credit",
       "jurisdiction": "United States (federal)",
       "region": "US",
@@ -333,52 +176,12 @@
       "live_pitch_note": "",
       "opens_iso": null,
       "deadline_is_estimate": false,
-      "category_label": "US Engineering, Advanced Manufacturing, Chips & Infrastructure (incl. Taiwan manufacturing upgrade)"
-    },
-    {
-      "id": "nedo-dtsu-international",
-      "name": "NEDO Deep-Tech Startup Fund / International Joint R&D (Eureka Globalstars Japan 2026)",
-      "category": "ai_semis_deeptech",
-      "funding_type": "government_grant",
-      "jurisdiction": "Japan (+15 partner countries incl. Singapore, UK, Germany, France, Canada, Korea)",
-      "region": "JP",
-      "sponsor_org": "NEDO",
-      "amount_usd_or_local": "Up to JPY 100 million per project; subsidy <= 2/3 of eligible costs; 2-3 years",
-      "amount_ceiling_usd_est": 670000,
-      "currency": "JPY",
-      "deadline_or_window": "2026-10-07 to 2027-01-20 12:00 JST (J-Grants + Eureka SmartSimple)",
-      "deadline_iso": "2027-01-20",
-      "status_as_of_2026_11_27": "open",
-      "eligibility_summary": "Unlisted Japanese SME deep-tech startups (<=10 yrs or <=5 yrs since first VC round), main R&D in Japan, partnering with a company in a target country; AI, quantum, robotics, semis, energy, medical devices, aerospace.",
-      "required_docs_checklist": [
-        "NEDO proposal (Japanese)",
-        "Eureka SmartSimple entry",
-        "Consortium agreement with foreign partner",
-        "Budget",
-        "Partner-country application"
-      ],
-      "official_url": "https://www.nedo.go.jp/koubo/CA2_100541.html",
-      "co_funding_ratio": "33% client match (subsidy <= 2/3)",
-      "requires_live_pitch": false,
-      "stacking_layer": "C",
-      "cost_basis": "jp_rd_grant",
-      "entity_location_required": [
-        "JP"
-      ],
-      "guvalue_fit": [
-        "BNCT (if JP entity)"
-      ],
-      "source_verified_date": "2026-11-27",
-      "source_notes": "",
-      "live_pitch_note": "",
-      "opens_iso": null,
-      "deadline_is_estimate": false,
-      "category_label": "AI Infrastructure, Compute, Semiconductors & Deep-Tech"
+      "category_label": "US Engineering, Reshoring & Defense"
     },
     {
       "id": "tw-aplus-rd-center",
       "name": "A+企業創新研發淬鍊計畫－企業創新研發布局推動計畫（國內研發中心）",
-      "category": "ai_semis_deeptech",
+      "category": "ai_semiconductors",
       "funding_type": "government_grant",
       "jurisdiction": "Taiwan",
       "region": "TW",
@@ -414,12 +217,12 @@
       "source_verified_date": "2026-11-27",
       "opens_iso": null,
       "deadline_is_estimate": false,
-      "category_label": "AI Infrastructure, Compute, Semiconductors & Deep-Tech"
+      "category_label": "AI & Semiconductors"
     },
     {
       "id": "us-irc-48e-storage-firm",
       "name": "US 48E Clean Electricity Investment Credit - energy storage & non-wind/solar tech",
-      "category": "energy_grid_storage",
+      "category": "energy_storage_ira",
       "funding_type": "tax_credit",
       "jurisdiction": "United States (federal)",
       "region": "US",
@@ -454,12 +257,12 @@
       "live_pitch_note": "",
       "opens_iso": null,
       "deadline_is_estimate": false,
-      "category_label": "Energy Transition, Grid, Storage & Clean Power"
+      "category_label": "Energy, Storage & IRA Clean Energy"
     },
     {
       "id": "doe-grid-scaled",
       "name": "DOE Grid SCALED - Grid Supply Chain Alternatives to Lead Energy Dominance (DE-FOA-0003641)",
-      "category": "energy_grid_storage",
+      "category": "energy_storage_ira",
       "funding_type": "government_grant",
       "jurisdiction": "United States (federal)",
       "region": "US",
@@ -494,7 +297,7 @@
       "live_pitch_note": "",
       "opens_iso": null,
       "deadline_is_estimate": false,
-      "category_label": "Energy Transition, Grid, Storage & Clean Power"
+      "category_label": "Energy, Storage & IRA Clean Energy"
     },
     {
       "id": "nih-parent-sbir-pa27100",
@@ -535,52 +338,12 @@
       "live_pitch_note": "",
       "opens_iso": null,
       "deadline_is_estimate": false,
-      "category_label": "Biotech, Precision Medicine, Oncology/Radiopharma & MedTech"
-    },
-    {
-      "id": "eu-cancer-mission-2027",
-      "name": "EU Cancer Mission 2027 call (HORIZON-MISS-2027-02-CANCER)",
-      "category": "biotech_medtech",
-      "funding_type": "government_grant",
-      "jurisdiction": "EU + Associated Countries",
-      "region": "EU",
-      "sponsor_org": "European Commission / HaDEA",
-      "amount_usd_or_local": "Topic budgets per Mission work programme",
-      "amount_ceiling_usd_est": null,
-      "currency": "EUR",
-      "deadline_or_window": "Single-stage; closes 2027-09-16 17:00 CEST",
-      "deadline_iso": "2027-09-16",
-      "status_as_of_2026_11_27": "open_or_forthcoming",
-      "eligibility_summary": "Consortia for cancer R&I (e.g., functional genomics for novel treatment targets).",
-      "required_docs_checklist": [
-        "Part A/B proposal",
-        "Consortium",
-        "Patient-involvement plan",
-        "Data management plan"
-      ],
-      "official_url": "https://hadea.ec.europa.eu/calls-proposals/cancer-mission-calls-2027_en",
-      "co_funding_ratio": "RIA 0% (100% of eligible costs)",
-      "requires_live_pitch": false,
-      "stacking_layer": "C",
-      "cost_basis": "eu_rd_grant",
-      "entity_location_required": [
-        "EU",
-        "EU_ASSOCIATED"
-      ],
-      "guvalue_fit": [
-        "BNCT (oncology)"
-      ],
-      "source_verified_date": "2026-11-27",
-      "source_notes": "",
-      "live_pitch_note": "",
-      "opens_iso": null,
-      "deadline_is_estimate": false,
-      "category_label": "Biotech, Precision Medicine, Oncology/Radiopharma & MedTech"
+      "category_label": "Biotech & MedTech"
     },
     {
       "id": "daf-sbir-27bz-r2",
       "name": "Department of the Air Force SBIR Specific Topics 27.BZ - Release 2 (AFWERX)",
-      "category": "defense_dualuse",
+      "category": "space_robotics_quantum",
       "funding_type": "government_grant",
       "jurisdiction": "United States (federal)",
       "region": "US",
@@ -613,199 +376,7 @@
       "source_notes": "",
       "live_pitch_note": "",
       "deadline_is_estimate": false,
-      "category_label": "Defense, Aerospace, Robotics & Dual-Use"
-    },
-    {
-      "id": "nato-innovation-fund",
-      "name": "NATO Innovation Fund (NIF) - direct investment",
-      "category": "defense_dualuse",
-      "funding_type": "corporate_esg_fund",
-      "jurisdiction": "24 NATO Allied nations",
-      "region": "EU",
-      "sponsor_org": "NATO Innovation Fund (standalone VC backed by 24 Allies)",
-      "amount_usd_or_local": "EUR 1 billion AUM; initial tickets EUR 3-15 million (seed to Series B) with follow-on reserves",
-      "amount_ceiling_usd_est": 16200000,
-      "currency": "EUR",
-      "deadline_or_window": "Rolling (NIF Connect form)",
-      "deadline_iso": null,
-      "status_as_of_2026_11_27": "open_rolling",
-      "eligibility_summary": "Deep-tech dual-use companies addressing defence, security and resilience needs across the 24 participating Allies.",
-      "required_docs_checklist": [
-        "NIF Connect startup form",
-        "Pitch deck (<=20MB)",
-        "Round details",
-        "DSR problem statement"
-      ],
-      "official_url": "https://www.nif.fund/about/",
-      "co_funding_ratio": "Equity (no cost-share; dilutive)",
-      "requires_live_pitch": true,
-      "live_pitch_note": "VC pitch by founder using our AI deck.",
-      "stacking_layer": "D",
-      "cost_basis": "equity",
-      "entity_location_required": [
-        "NATO_NIF_24"
-      ],
-      "guvalue_fit": [],
-      "source_verified_date": "2026-11-27",
-      "source_notes": "",
-      "opens_iso": null,
-      "deadline_is_estimate": false,
-      "category_label": "Defense, Aerospace, Robotics & Dual-Use"
-    },
-    {
-      "id": "mas-fsti-4",
-      "name": "MAS Financial Sector Technology and Innovation Scheme (FSTI 4.0)",
-      "category": "fintech_green_finance",
-      "funding_type": "government_grant",
-      "jurisdiction": "Singapore",
-      "region": "SG",
-      "sponsor_org": "Monetary Authority of Singapore",
-      "amount_usd_or_local": "Up to SGD 220 million over three years across six tracks (Centre of Excellence, Institution Project, AI Pathfinder, Infrastructure & Platform, Manpower, Hackcelerator Scale-Up Grant)",
-      "amount_ceiling_usd_est": null,
-      "currency": "SGD",
-      "deadline_or_window": "Open (published 2026-08-31); apply via MAS FinTech Office ~3 months before project start",
-      "deadline_iso": null,
-      "status_as_of_2026_11_27": "open_rolling",
-      "eligibility_summary": "Financial institutions and fintechs anchoring innovation in Singapore; frontier tech (AI, tokenisation) adoption, shared infrastructure, talent.",
-      "required_docs_checklist": [
-        "Proposal to fintech_office@mas.gov.sg",
-        "Project budget",
-        "Singapore activity/manpower plan",
-        "KPIs"
-      ],
-      "official_url": "https://www.mas.gov.sg/schemes-and-initiatives/fsti-scheme",
-      "co_funding_ratio": "Co-funding % per track (client funds remainder)",
-      "requires_live_pitch": false,
-      "stacking_layer": "C",
-      "cost_basis": "sg_grant",
-      "entity_location_required": [
-        "SG"
-      ],
-      "guvalue_fit": [],
-      "source_verified_date": "2026-11-27",
-      "source_notes": "",
-      "live_pitch_note": "",
-      "opens_iso": null,
-      "deadline_is_estimate": false,
-      "category_label": "Quant Finance, FinTech, Tokenization, RegTech & Green Finance"
-    },
-    {
-      "id": "hkma-gsf-grant",
-      "name": "HKMA Green and Sustainable Finance Grant Scheme (incl. transition bonds/loans)",
-      "category": "fintech_green_finance",
-      "funding_type": "government_grant",
-      "jurisdiction": "Hong Kong SAR",
-      "region": "HK",
-      "sponsor_org": "Hong Kong Monetary Authority",
-      "amount_usd_or_local": "Bond track: up to HK$2.5M per issue (50% of eligible costs); external review subsidy up to HK$800k; bonds issued on/after 2026-04-24 must exceed HK$2.5bn",
-      "amount_ceiling_usd_est": 320000,
-      "currency": "HKD",
-      "deadline_or_window": "Extended to 2027 (refinements effective 2026-04-24)",
-      "deadline_iso": "2027-12-31",
-      "deadline_is_estimate": true,
-      "status_as_of_2026_11_27": "open",
-      "eligibility_summary": "Green, social, sustainability, sustainability-linked and transition bond/loan issuers & borrowers in Hong Kong.",
-      "required_docs_checklist": [
-        "Application per GSFGS Guideline",
-        "Pre/post-issuance external review",
-        "Eligible expense invoices",
-        "Framework documentation"
-      ],
-      "official_url": "https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/bond-market-development/tax-concessions-and-incentive-schemes/",
-      "source_notes": "Flyer: https://www.hkma.gov.hk/media/eng/doc/key-functions/ifc/bond-market-development/scheme_flyer_eng.pdf",
-      "co_funding_ratio": "50% client cost",
-      "requires_live_pitch": false,
-      "stacking_layer": "C",
-      "cost_basis": "issuance_costs",
-      "entity_location_required": [
-        "HK",
-        "GLOBAL"
-      ],
-      "guvalue_fit": [
-        "PSD/EnFlow transition bond (future)"
-      ],
-      "source_verified_date": "2026-11-27",
-      "live_pitch_note": "",
-      "opens_iso": null,
-      "category_label": "Quant Finance, FinTech, Tokenization, RegTech & Green Finance"
-    },
-    {
-      "id": "rvo-techbridge-uk-quantum",
-      "name": "TechBridge UK-Netherlands Call 2026 - Quantum Technologies",
-      "category": "quantum_robotics_minerals",
-      "funding_type": "government_grant",
-      "jurisdiction": "Netherlands + United Kingdom",
-      "region": "EU",
-      "sponsor_org": "RVO (Netherlands Enterprise Agency) + UKRI",
-      "amount_usd_or_local": "NL budget EUR 1.2M; max EUR 300,000 per Dutch consortium; rates e.g. SME research 45% / development 35%",
-      "amount_ceiling_usd_est": 324000,
-      "currency": "EUR",
-      "deadline_or_window": "2026-11-02 to 2027-02-09 17:00 CET",
-      "deadline_iso": "2027-02-09",
-      "status_as_of_2026_11_27": "open",
-      "eligibility_summary": ">=1 Dutch company + >=1 UK company developing second-generation quantum tech (computing, networks, sensors); civil use; <=24 months.",
-      "required_docs_checklist": [
-        "RVO application form",
-        "Project plan template",
-        "International consortium form",
-        "Budget",
-        "Public summary",
-        "Parallel UKRI application"
-      ],
-      "official_url": "https://english.rvo.nl/subsidies-financing/techbridge/uk-call-2026-quantum-technologies",
-      "co_funding_ratio": "55-65% client match (SME: 45% research / 35% development funded)",
-      "requires_live_pitch": false,
-      "stacking_layer": "C",
-      "cost_basis": "eu_rd_grant",
-      "entity_location_required": [
-        "NL",
-        "UK"
-      ],
-      "guvalue_fit": [],
-      "source_verified_date": "2026-11-27",
-      "source_notes": "",
-      "live_pitch_note": "",
-      "opens_iso": null,
-      "deadline_is_estimate": false,
-      "category_label": "Quantum, Robotics/Physical AI, Critical Minerals & Next-Gen Comms"
-    },
-    {
-      "id": "horizon-cl4-2027-photonics",
-      "name": "Horizon Europe CL4 Digital 2027 - Advanced integrated photonic devices (HORIZON-CL4-2027-05-DIGITALEMERGING-03)",
-      "category": "quantum_robotics_minerals",
-      "funding_type": "government_grant",
-      "jurisdiction": "EU + Associated Countries",
-      "region": "EU",
-      "sponsor_org": "European Commission / HaDEA",
-      "amount_usd_or_local": "EUR 25 million (one topic)",
-      "amount_ceiling_usd_est": null,
-      "currency": "EUR",
-      "deadline_or_window": "Opened 2026-11-17; deadline 2027-03-18",
-      "deadline_iso": "2027-03-18",
-      "status_as_of_2026_11_27": "open",
-      "eligibility_summary": "RIA consortia on ultra-low-power integrated photonics for next-gen comms/compute.",
-      "required_docs_checklist": [
-        "Part A/B proposal",
-        "Consortium",
-        "Budget",
-        "Strategic-autonomy justification"
-      ],
-      "official_url": "https://hadea.ec.europa.eu/news/horizon-europe-cluster-4-digital-2027-calls-now-published-2026-10-05_en",
-      "co_funding_ratio": "RIA 0% (100% of eligible costs)",
-      "requires_live_pitch": false,
-      "stacking_layer": "C",
-      "cost_basis": "eu_rd_grant",
-      "entity_location_required": [
-        "EU",
-        "EU_ASSOCIATED"
-      ],
-      "guvalue_fit": [],
-      "source_verified_date": "2026-11-27",
-      "source_notes": "",
-      "live_pitch_note": "",
-      "opens_iso": null,
-      "deadline_is_estimate": false,
-      "category_label": "Quantum, Robotics/Physical AI, Critical Minerals & Next-Gen Comms"
+      "category_label": "Space, Robotics & Quantum"
     }
   ]
 }
