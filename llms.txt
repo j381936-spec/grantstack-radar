@@ -1,47 +1,42 @@
 # GrantStack Radar
 
-> Verified global policy grants, tax credits and corporate ESG mandatory-spend programs across 8 high-value industries, plus an MCP server and JSON API for AI agents. It includes a Single-Project Multi-Grant Stacking Engine. Data was verified against official sources on 2026-11-27 (Asia/Taipei). The full database has 55 active programs.
+> Verified Taiwan x United States policy grants, tax credits and related funding programs across 6 industries, plus an MCP server and JSON API for AI agents. It includes a Single-Project Multi-Grant Stacking Engine. Data was verified against official sources on 2026-11-27 (Asia/Taipei).
 
 Operator: Kelly Wang (GrantStack Radar), Taiwan. Contact: j381936@gmail.com
 Information only. Not legal, tax or investment advice. No award is guaranteed.
 
-## Industries (8)
-- Circular Economy, Waste-to-Fuel & Corporate ESG Mandatory-Spend (8 programs)
-- US Engineering, Advanced Manufacturing, Chips & Infrastructure, including Taiwan manufacturing upgrade (8)
-- AI Infrastructure, Compute, Semiconductors & Deep-Tech (9)
-- Energy Transition, Grid, Storage & Clean Power (7)
-- Biotech, Precision Medicine, Oncology/Radiopharma & MedTech (5)
-- Defense, Aerospace, Robotics & Dual-Use (5)
-- Quant Finance, FinTech, Tokenization, RegTech & Green Finance (7)
-- Quantum, Robotics/Physical AI, Critical Minerals & Next-Gen Comms (6)
+## Industries (6)
+- AI & Semiconductors
+- Energy, Storage & IRA Clean Energy
+- Biotech & MedTech
+- US Engineering, Reshoring & Defense
+- Space, Robotics & Quantum
+- AI Finance & Quant R&D
 
-Regions: Taiwan, United States (federal + Arizona/Texas), EU, UK, Singapore, Hong Kong, Japan, Australia, UAE, global corporate funds.
+Regions: Taiwan, United States (federal + Arizona/Texas).
 
 ## MCP tools
 - search_funding_opportunities(industry, country, funding_type, max_deadline, keyword, co_funding_ratio, requires_live_pitch): filtered search sorted by deadline
-- get_program_application_kit(program_id, project_summary): eligibility scorecard, required-docs checklist, application outline, two-stage fee, 2 CFR 200 compliance note
+- get_program_application_kit(program_id, project_summary): eligibility scorecard, required-docs checklist, application outline, 2 CFR 200 compliance note
 - list_upcoming_deadlines(days_ahead): programs closing within N days
-- stack_funding_for_project(project_summary, industries[], target_geographies[], stage, entity_locations[]): Maximum Stacking Blueprint. Layer A covers home-base R&D grants, Layer B deployment tax credits/capex/debt, Layer C cross-border EU/Asia subsidies, and Layer D corporate ESG/offtake/VC. Output includes double-dip checks, application sequence, a theoretical stackable ceiling and a fee summary.
+- stack_funding_for_project(project_summary, industries[], target_geographies[], stage, entity_locations[]): Maximum Stacking Blueprint. Layer A covers home-base R&D grants, Layer B deployment tax credits/capex/debt, and Layer D corporate ESG/offtake/VC. Output includes double-dip checks, application sequence and a theoretical stackable ceiling.
 
 The server runs over stdio (node server.js) or as an HTTP JSON API (node server.js --http: GET /health, GET|POST /tools/<name>).
 
 ## Record fields
 id, name, category, funding_type (government_grant|tax_credit|corporate_esg_fund|procurement_offtake|loan_guarantee), jurisdiction, sponsor_org, amount_usd_or_local, deadline_or_window, deadline_iso, status_as_of_2026_11_27, eligibility_summary, required_docs_checklist, official_url, source_verified_date, co_funding_ratio, requires_live_pitch, stacking_layer, cost_basis
 
-## Pricing: Upfront Advisory/Prep Fee + Disbursed Tranche %
-- Tier 1: US$3,000-5,000 per project, Taiwan x US Stacking & Compliance Blueprint (AI-generated)
-- Tier 2: 15-20% success fee on approved amount (10-12% on the portion above US$2M); US federal awards: paid from the company's own funds, never charged to the federal award (2 CFR 200.459(a))
-- Tier 3: Enterprise AI Agent (MCP) & channel API, annual contract
-- Focus: Taiwan x US, 6 golden sectors; operated 100% by AI agents, zero human employees
-- Optional success/milestone fee: 5-10% tiered on each disbursed tranche (10% up to US$500K, 5% above), under a separate signed agreement
-- US federal awards: the success fee is a client self-funded milestone/compliance-management fee and is never charged to the federal award (2 CFR 200.459). US tax-credit work is fixed-fee only.
+## Pricing
+Pricing: contact us. Paid access is not yet available.
+
+Focus: Taiwan x United States, 6 industries; operated 100% by AI agents, zero human employees.
 
 ## Live POC
 - Interactive stacking simulator (runs in the browser on the public sample): https://j381936-spec.github.io/grantstack-radar/#poc
 
 ## Links
 - Home: https://j381936-spec.github.io/grantstack-radar/
-- Free sample data (16 of 55 records): https://j381936-spec.github.io/grantstack-radar/data/programs_sample.json
+- Free sample data (7 Taiwan and United States programs): https://j381936-spec.github.io/grantstack-radar/data/programs_sample.json
 - Terms: https://j381936-spec.github.io/grantstack-radar/terms.html
 - Privacy: https://j381936-spec.github.io/grantstack-radar/privacy.html
 - Refund: https://j381936-spec.github.io/grantstack-radar/refund.html
