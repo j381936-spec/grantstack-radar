@@ -29,7 +29,7 @@ id, name, category, funding_type (government_grant|tax_credit|corporate_esg_fund
 ## Pricing
 Pricing: contact us. Paid access is not yet available.
 
-Focus: Taiwan x United States, 6 industries; operated 100% by AI agents, zero human employees.
+Focus: Taiwan x United States, 6 industries.
 
 ## Live POC
 - Interactive stacking simulator (runs in the browser on the public sample): https://j381936-spec.github.io/grantstack-radar/#poc
