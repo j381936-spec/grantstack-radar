@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>示範｜選擇商品 — GrantStack Radar Demo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="demo-banner" id="demo-banner">DEMO — 不會扣款、未接真金流，這不是正式結帳。<span>僅供示範。</span></div>
+<header><div class="wrap">
+  <a class="logo" href="index.html">GrantStack<span>Radar</span> <small style="color:var(--mut);font-weight:400;font-size:13px">Demo</small></a>
+  <nav>
+    <a href="index.html" data-i="home">示範首頁</a>
+    <button class="lang" type="button" id="lang-toggle">EN</button>
+  </nav>
+</div></header>
+
+<div class="wrap hero">
+  <span class="badge">DEMO</span><span class="badge">固定價格 · 無成功費</span>
+  <h1 id="h1">台美補助評估示範<br><em>選一個商品，用虛構公司走完產生報告</em></h1>
+  <p id="lead">這是可點擊的靜態示範：沒有後端、沒有 Paddle、也不會扣款。預填的是標示為「範例資料／虛構公司」的假資料，你可以改完再模擬付款並產生報告。</p>
+</div>
+<section><div class="wrap">
+  <ul class="steps" id="steps"></ul>
+  <div class="grid g2" id="products"></div>
+  <p class="fine" id="priceNote"></p>
+</div></section>
+
+<footer><div class="wrap">
+<p>GrantStack Radar 示範頁 · 賣方：【台灣公司名稱】· 本頁為靜態 POC，不處理付款、不收集信用卡資料。</p>
+<p class="fine">資訊參考用，不構成法律、稅務或投資建議，也不保證任何計畫核准。費用若日後上線，為固定價格、不以核准為條件。</p>
+</div></footer>
+
+<script type="module">
+import { applyChrome, t, saveOrder } from "./js/common.js";
+import { PRODUCTS, SAMPLE_COMPANY } from "./js/sample.js";
+applyChrome();
+document.getElementById("h1").innerHTML = t(
+  "台美補助評估示範<br><em>選一個商品，用虛構公司走完產生報告</em>",
+  "Taiwan × US grant demo<br><em>Pick a product, walk through with a fictional company, and generate a report</em>"
+);
+document.getElementById("lead").textContent = t(
+  "這是可點擊的靜態示範：沒有後端、沒有 Paddle、也不會扣款。預填的是標示為「範例資料／虛構公司」的假資料，你可以改完再模擬付款並產生報告。",
+  "This is a clickable static demo: no backend, no Paddle, and no charges. The form is prefilled with data labeled “sample / fictional company.” You can edit it, simulate payment, and generate a report."
+);
+document.getElementById("steps").innerHTML = t(
+  "<li class='on'>1. 選商品</li><li>2. 填資料</li><li>3. 模擬付款</li><li>4. 看報告</li>",
+  "<li class='on'>1. Choose product</li><li>2. Intake</li><li>3. Simulate payment</li><li>4. View report</li>"
+);
+document.getElementById("priceNote").textContent = t(
+  "價格為固定價，沒有成功費。本示範不會向你收費。",
+  "Prices are fixed. There is no success fee. This demo will not charge you."
+);
+const box = document.getElementById("products");
+for (const p of Object.values(PRODUCTS)) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `<h3>${t(p.nameZh, p.nameEn)}</h3>
+    <div class="price">US$${p.priceUsd.toLocaleString("en-US")} <small>${t("固定價", "fixed")}</small></div>
+    <p>${t(p.blurbZh, p.blurbEn)}</p>
+    <div class="btn-row"><button class="btn" type="button">${t("用範例資料開始", "Start with sample data")}</button></div>`;
+  card.querySelector("button").onclick = () => {
+    saveOrder({ ...SAMPLE_COMPANY, product: p.id });
+    location.href = "order.html";
+  };
+  box.appendChild(card);
+}
+</script>
+</body></html>

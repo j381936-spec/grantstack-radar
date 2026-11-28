@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>示範｜資格評估報告 — GrantStack Radar Demo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="demo-banner" id="demo-banner">DEMO — 不會扣款、未接真金流，這不是正式結帳。<span>僅供示範。</span></div>
+<header><div class="wrap">
+  <a class="logo" href="index.html">GrantStack<span>Radar</span> <small style="color:var(--mut);font-weight:400;font-size:13px">Demo</small></a>
+  <nav>
+    <a href="index.html">示範首頁</a>
+    <button class="lang" type="button" id="lang-toggle">EN</button>
+  </nav>
+</div></header>
+
+<div class="wrap hero">
+  <h1 id="h1"></h1>
+  <ul class="steps" id="steps"></ul>
+  <div class="fiction" id="fiction" hidden></div>
+  <div class="btn-row noprint">
+    <button class="btn" type="button" id="dl-md"></button>
+    <button class="btn alt" type="button" id="dl-html"></button>
+    <button class="btn alt" type="button" id="print"></button>
+    <a class="btn alt" href="index.html" id="again"></a>
+  </div>
+</div>
+<section style="padding-top:0"><div class="wrap">
+  <div id="error" class="notice" hidden></div>
+  <div id="report"></div>
+</div></section>
+
+<footer><div class="wrap">
+<p>GrantStack Radar 示範頁 · 賣方：【台灣公司名稱】· 本頁為靜態 POC，不處理付款、不收集信用卡資料。</p>
+<p class="fine">資訊參考用，不構成法律、稅務或投資建議，也不保證任何計畫核准。費用若日後上線，為固定價格、不以核准為條件。</p>
+</div></footer>
+
+<script type="module">
+import { applyChrome, t, lang, loadOrder, industryName, stageName, headcountName, productMeta } from "./js/common.js";
+import { INDUSTRIES, STAGES, HEADCOUNTS } from "./js/sample.js";
+import { matchPrograms, renderMarkdown, DISCLAIMERS, flagsFor } from "./js/match.js";
+applyChrome();
+
+const order = loadOrder();
+if (!order) { location.href = "index.html"; }
+
+document.getElementById("h1").textContent = t("示範報告", "Demo report");
+document.getElementById("steps").innerHTML = t(
+  "<li>1. 選商品</li><li>2. 填資料</li><li>3. 模擬付款</li><li class='on'>4. 看報告</li>",
+  "<li>1. Choose product</li><li>2. Intake</li><li>3. Simulate payment</li><li class='on'>4. View report</li>"
+);
+document.getElementById("dl-md").textContent = t("下載 Markdown", "Download Markdown");
+document.getElementById("dl-html").textContent = t("下載 HTML", "Download HTML");
+document.getElementById("print").textContent = t("列印／存成 PDF", "Print / save as PDF");
+document.getElementById("again").textContent = t("再走一遍", "Start over");
+if (order.isSample) {
+  const el = document.getElementById("fiction");
+  el.hidden = false;
+  el.innerHTML = t("<strong>範例資料／虛構公司。</strong> 本報告僅供示範，不是真實客戶檔。", "<strong>Sample data / fictional company.</strong> This report is a demo only, not a real client file.");
+}
+
+function escapeHtml(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+
+const pmeta = productMeta(order.product);
+const meta = {
+  productName: t(pmeta.nameZh, pmeta.nameEn),
+  priceUsd: pmeta.priceUsd,
+  industryLabel: industryName(order.industry),
+  stageLabel: stageName(order.stage),
+  headcountLabel: headcountName(order.headcount),
+  includePrepOutline: order.product === "prep_4900"
+};
+
+const db = await fetch("data/programs.json").then(r => {
+  if (!r.ok) throw new Error("programs.json " + r.status);
+  return r.json();
+}).catch(err => {
+  document.getElementById("error").hidden = false;
+  document.getElementById("error").textContent = t("無法載入資料庫：", "Could not load the database: ") + err.message;
+  return null;
+});
+if (!db) throw new Error("no db");
+
+const result = matchPrograms(db, order);
+const md = renderMarkdown(order, result, {
+  ...meta,
+  industryLabel: lang() === "en" ? (INDUSTRIES.find(s=>s.id===order.industry)||{}).en : industryName(order.industry)
+}, lang());
+
+function renderProgram(item) {
+  const p = item.program;
+  const flags = item.flags.map(f => `<span class="flag ${f.kind}">${lang()==="en"?f.en:f.zh}</span>`).join("");
+  const row = (zh, en, val) => `<dt>${t(zh,en)}</dt><dd>${escapeHtml(val || "—")}</dd>`;
+  const url = p.official_url ? `<a href="${escapeHtml(p.official_url)}" target="_blank" rel="noopener">${escapeHtml(p.official_url)}</a>` : "—";
+  return `<article class="prog card" style="margin-bottom:12px">
+    <h3>${escapeHtml(p.name)}</h3>
+    <div>${flags}</div>
+    <dl class="meta">
+      ${row("機關","Sponsor", p.sponsor_org)}
+      ${row("管轄","Jurisdiction", p.jurisdiction)}
+      ${row("類型","Type", p.funding_type)}
+      ${row("金額或補助內容","Amount", p.amount)}
+      ${row("截止／窗口","Deadline / window", p.deadline_text || p.deadline_iso)}
+      ${row("自籌／配合款","Co-funding", p.co_funding_ratio)}
+      ${row("是否需簡報","Presentation", p.requires_presentation)}
+      ${row("資格摘要","Eligibility notes", p.eligibility_summary)}
+      ${p.notes_risks ? row("風險或提醒","Risks / notes", p.notes_risks) : ""}
+      <dt>${t("資料查證日","Source verified")}</dt><dd>${escapeHtml(p.source_verified_date || "—")}</dd>
+      <dt>${t("官方網址","Official URL")}</dt><dd>${url}</dd>
+    </dl>
+  </article>`;
+}
+
+const tw = result.matched.filter(x => x.program.jurisdiction === "Taiwan");
+const us = result.matched.filter(x => x.program.jurisdiction !== "Taiwan");
+const locBits = [order.country === "US" ? t("美國","United States") : t("台灣","Taiwan"), order.location, order.targetUsState].filter(Boolean).join(" · ");
+
+let prep = "";
+if (meta.includePrepOutline) {
+  prep = `<h2>${t("申請準備包草稿大綱（示範）","Application prep pack outline (demo)")}</h2>
+  <p class="sub">${t("這是示範用的草稿級大綱，不是完整申請文件，也不能代替官方表格。正式商品會在賣方審閱後再交付。","This is a draft-grade outline for the demo only. It is not a complete application and does not replace official forms. The paid product is described as being reviewed by the seller before delivery.")}</p>
+  <ol>
+    <li>${t("資格檢核表：逐項對照官方資格、持股與實體所在地、截止日與簡報要求。","Eligibility checklist: official criteria, ownership and entity location, deadlines, and presentation requirements.")}</li>
+    <li>${t("應備文件清單：依各計畫 official checklist／申請須知列出，缺漏處標為待補。","Document list: taken from each program’s official checklist, with gaps marked as to-be-provided.")}</li>
+    <li>${t("申請書大綱：背景、技術或投資內容、時程與預算架構（不含代替客戶簽署或送件）。","Application outline: background, technical or investment content, schedule and budget structure (no filing or signature on the customer’s behalf).")}</li>
+    <li>${t("送件順序建議：只處理資料庫已載明的衝突或重複領取提醒，不新增未查證的規則。","Suggested filing sequence: only conflicts or stacking notes already in the database; no unsourced rules.")}</li>
+  </ol>`;
+}
+
+const disc = (lang()==="en"?DISCLAIMERS.en:DISCLAIMERS.zh).map(d => `<li>${escapeHtml(d)}</li>`).join("");
+
+document.getElementById("report").innerHTML = `
+  <div class="card" style="margin-bottom:16px">
+    <h2>${t(pmeta.nameZh, pmeta.nameEn)}</h2>
+    <p class="sub">${t("固定價","Fixed price")} US$${pmeta.priceUsd.toLocaleString("en-US")} · ${t("比對基準日","As-of")} ${result.asOf}（Asia/Taipei）</p>
+    <dl class="meta">
+      <dt>${t("公司","Company")}</dt><dd>${escapeHtml(order.company)}</dd>
+      <dt>${t("地區","Location")}</dt><dd>${escapeHtml(locBits)}</dd>
+      <dt>${t("產業","Industry")}</dt><dd>${escapeHtml(industryName(order.industry))}</dd>
+      <dt>${t("階段／人數","Stage / headcount")}</dt><dd>${escapeHtml(stageName(order.stage)+" · "+headcountName(order.headcount))}</dd>
+    </dl>
+    <p>${escapeHtml(order.project)}</p>
+    <p class="fine">${lang()==="en"?result.unmatchedNote.en:result.unmatchedNote.zh}</p>
+    <p><strong>${t("共","Total")} ${result.matched.length} ${t("筆符合本次產業與地區條件的計畫（台灣 ","program(s) matched this sector and geography (Taiwan ")} ${tw.length} ${t("、美國 "," / United States ")} ${us.length}${t("）。",").")}</strong></p>
+  </div>
+  ${tw.length ? `<h2>${t("台灣側","Taiwan")}</h2>` + tw.map(renderProgram).join("") : ""}
+  ${us.length ? `<h2>${t("美國側","United States")}</h2>` + us.map(renderProgram).join("") : ""}
+  ${prep}
+  <div class="note"><h2 style="font-size:18px">${t("重要聲明","Disclaimers")}</h2><ul>${disc}</ul></div>
+`;
+
+function download(filename, text, type) {
+  const blob = new Blob([text], { type });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const slug = "grantstack-radar-demo-report";
+document.getElementById("dl-md").onclick = () => download(slug + ".md", md, "text/markdown;charset=utf-8");
+document.getElementById("dl-html").onclick = () => {
+  const body = document.getElementById("report").innerHTML;
+  const html = `<!doctype html><html lang="${lang()==="en"?"en":"zh-Hant"}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${escapeHtml(document.getElementById("h1").textContent)}</title><link rel="stylesheet" href="css/style.css"></head><body style="margin:24px">${body}</body></html>`;
+  download(slug + ".html", html, "text/html;charset=utf-8");
+};
+document.getElementById("print").onclick = () => window.print();
+</script>
+</body></html>

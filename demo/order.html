@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>示範｜填寫資料 — GrantStack Radar Demo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="demo-banner" id="demo-banner">DEMO — 不會扣款、未接真金流，這不是正式結帳。<span>僅供示範。</span></div>
+<header><div class="wrap">
+  <a class="logo" href="index.html">GrantStack<span>Radar</span> <small style="color:var(--mut);font-weight:400;font-size:13px">Demo</small></a>
+  <nav>
+    <a href="index.html">示範首頁</a>
+    <button class="lang" type="button" id="lang-toggle">EN</button>
+  </nav>
+</div></header>
+
+<div class="wrap hero">
+  <h1 id="h1"></h1>
+  <ul class="steps" id="steps"></ul>
+</div>
+<section style="padding-top:0"><div class="wrap">
+  <div class="fiction" id="fiction"></div>
+  <form id="form" class="card">
+    <div class="form-grid">
+      <div style="grid-column:1/-1">
+        <label for="company" id="l-company"></label>
+        <input id="company" name="company" required>
+      </div>
+      <div>
+        <label for="product" id="l-product"></label>
+        <select id="product" name="product"></select>
+      </div>
+      <div>
+        <label for="country" id="l-country"></label>
+        <select id="country" name="country">
+          <option value="TW">台灣 / Taiwan</option>
+          <option value="US">美國 / United States</option>
+        </select>
+      </div>
+      <div>
+        <label for="location" id="l-location"></label>
+        <select id="location" name="location"></select>
+      </div>
+      <div id="target-wrap">
+        <label for="targetUsState" id="l-target"></label>
+        <select id="targetUsState" name="targetUsState"></select>
+      </div>
+      <div>
+        <label for="industry" id="l-industry"></label>
+        <select id="industry" name="industry"></select>
+      </div>
+      <div>
+        <label for="stage" id="l-stage"></label>
+        <select id="stage" name="stage"></select>
+      </div>
+      <div>
+        <label for="headcount" id="l-headcount"></label>
+        <select id="headcount" name="headcount"></select>
+      </div>
+      <div style="grid-column:1/-1">
+        <label for="project" id="l-project"></label>
+        <textarea id="project" name="project" required></textarea>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" type="submit" id="next"></button>
+      <button class="btn alt" type="button" id="reset"></button>
+      <a class="btn alt" href="index.html" id="back"></a>
+    </div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+<p>GrantStack Radar 示範頁 · 賣方：【台灣公司名稱】· 本頁為靜態 POC，不處理付款、不收集信用卡資料。</p>
+<p class="fine">資訊參考用，不構成法律、稅務或投資建議，也不保證任何計畫核准。費用若日後上線，為固定價格、不以核准為條件。</p>
+</div></footer>
+
+<script type="module">
+import { applyChrome, t, saveOrder, loadOrder, fillSelect } from "./js/common.js";
+import { SAMPLE_COMPANY, PRODUCTS, INDUSTRIES, STAGES, HEADCOUNTS, TW_LOCATIONS, US_STATES } from "./js/sample.js";
+applyChrome();
+
+document.getElementById("h1").textContent = t("填寫公司與計畫資料", "Company and project intake");
+document.getElementById("steps").innerHTML = t(
+  "<li>1. 選商品</li><li class='on'>2. 填資料</li><li>3. 模擬付款</li><li>4. 看報告</li>",
+  "<li>1. Choose product</li><li class='on'>2. Intake</li><li>3. Simulate payment</li><li>4. View report</li>"
+);
+document.getElementById("fiction").innerHTML = t(
+  "<strong>範例資料／虛構公司。</strong> 預填內容不是真實客戶。你可以修改後繼續，或恢復範例。",
+  "<strong>Sample data / fictional company.</strong> The prefilled content is not a real client. You may edit it, or restore the sample."
+);
+document.getElementById("l-company").textContent = t("公司名稱", "Company name");
+document.getElementById("l-product").textContent = t("商品", "Product");
+document.getElementById("l-country").textContent = t("國家", "Country");
+document.getElementById("l-industry").textContent = t("產業（6 大）", "Industry (6 sectors)");
+document.getElementById("l-stage").textContent = t("階段", "Stage");
+document.getElementById("l-headcount").textContent = t("人數帶", "Headcount band");
+document.getElementById("l-project").textContent = t("計畫說明", "Project description");
+document.getElementById("next").textContent = t("前往模擬付款", "Continue to simulated payment");
+document.getElementById("reset").textContent = t("恢復範例資料", "Restore sample data");
+document.getElementById("back").textContent = t("返回選商品", "Back to products");
+
+const order = loadOrder() || { ...SAMPLE_COMPANY };
+const productSel = document.getElementById("product");
+fillSelect(productSel, Object.values(PRODUCTS).map(p => ({ id: p.id, zh: p.nameZh + " · US$" + p.priceUsd.toLocaleString("en-US"), en: p.nameEn + " · US$" + p.priceUsd.toLocaleString("en-US") })), order.product, x => t(x.zh, x.en));
+fillSelect(document.getElementById("industry"), INDUSTRIES, order.industry, x => t(x.zh, x.en));
+fillSelect(document.getElementById("stage"), STAGES, order.stage, x => t(x.zh, x.en));
+fillSelect(document.getElementById("headcount"), HEADCOUNTS, order.headcount, x => t(x.zh, x.en));
+const targetSel = document.getElementById("targetUsState");
+fillSelect(targetSel, [{ id: "", zh: t("（未指定）", "(none)"), en: t("（未指定）", "(none)") }, ...US_STATES.map(s => ({ id: s, zh: s, en: s }))], order.targetUsState || "", x => t(x.zh, x.en));
+
+function syncLocation() {
+  const country = document.getElementById("country").value;
+  const loc = document.getElementById("location");
+  const isTW = country === "TW";
+  document.getElementById("l-location").textContent = isTW ? t("台灣縣市", "Taiwan city / county") : t("美國州", "US state");
+  document.getElementById("l-target").textContent = t("目標美國州（選填，用於比對州級計畫）", "Target US state (optional; used to match state programs)");
+  document.getElementById("target-wrap").style.display = isTW ? "" : "none";
+  const opts = isTW ? TW_LOCATIONS : US_STATES;
+  const current = loc.value || order.location;
+  fillSelect(loc, opts, opts.includes(current) ? current : opts[0]);
+}
+document.getElementById("country").value = order.country || "TW";
+syncLocation();
+document.getElementById("country").onchange = syncLocation;
+document.getElementById("company").value = order.company || "";
+document.getElementById("project").value = order.project || "";
+
+function collect() {
+  return {
+    isSample: document.getElementById("company").value === SAMPLE_COMPANY.company,
+    company: document.getElementById("company").value.trim(),
+    product: document.getElementById("product").value,
+    country: document.getElementById("country").value,
+    location: document.getElementById("location").value,
+    targetUsState: document.getElementById("country").value === "TW" ? document.getElementById("targetUsState").value : "",
+    industry: document.getElementById("industry").value,
+    stage: document.getElementById("stage").value,
+    headcount: document.getElementById("headcount").value,
+    project: document.getElementById("project").value.trim()
+  };
+}
+document.getElementById("form").onsubmit = (e) => {
+  e.preventDefault();
+  const data = collect();
+  if (!data.company || !data.project) return;
+  saveOrder(data);
+  location.href = "pay.html";
+};
+document.getElementById("reset").onclick = () => {
+  saveOrder({ ...SAMPLE_COMPANY, product: document.getElementById("product").value });
+  location.reload();
+};
+</script>
+</body></html>
