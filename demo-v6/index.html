@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="GrantStack Radar 示範 v6：補助能不能領、能不能一起用，要核對官方網頁。免費試算後再決定是否解鎖。不會扣款，不是正式網站。先服務台灣計畫。">
+  <title>GrantStack Radar — 示範 v6</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="landing">
+  <div id="demo-banner" class="demo-banner" role="status">
+    DEMO — 不會扣款、未接真金流，這不是正式結帳。<span>僅供示範。</span>
+  </div>
+
+  <nav class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#12233a"></rect>
+          <circle cx="16" cy="16" r="9.5" stroke="#d4a44a" stroke-width="1.25" fill="none" opacity="0.35"></circle>
+          <circle cx="16" cy="16" r="6" stroke="#d4a44a" stroke-width="1.25" fill="none" opacity="0.7"></circle>
+          <circle cx="16" cy="16" r="2.2" fill="#d4a44a"></circle>
+          <path d="M16 16 L24.5 8.5" stroke="#d4a44a" stroke-width="1.25" stroke-linecap="round" fill="none"></path>
+        </svg>
+        <span class="brand-name">GrantStack <small>Radar</small></span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-hide" href="#pain">痛點</a>
+        <a class="nav-hide" href="#vs-llm">跟問 AI 有何不同</a>
+        <a class="nav-hide" href="#calc">免費試算</a>
+        <a class="nav-hide" href="#faq">常見問題</a>
+        <a class="btn btn-gold" href="#calc">免費試算</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero pain-hero" id="pain">
+    <div class="wrap">
+      <p class="hero-kicker">台灣補助 · 免費試算</p>
+      <h1>補助能不能領、能不能一起用，要核對官方網頁，不能只問 AI。</h1>
+
+      <div class="pain-grid">
+        <article class="pain-card" id="pain-deadline">
+          <h3>錯過截止日</h3>
+          <blockquote class="pain-quote">「標示「經費用罄為止」的計畫可能提前截止」
+            <cite>中小企業補助攻略 · <a href="https://smb.aitw.biz/guides/2026-%E5%B9%B4-11-%E6%9C%88%E8%A3%9C%E5%8A%A9%E6%88%AA%E6%AD%A2%E7%B8%BD%E6%95%B4%E7%90%86-9-%E9%A0%85%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%E8%A3%9C%E5%8A%A9-%E5%85%8D%E8%B2%BB%E8%AA%B2%E7%A8%8B%E8%88%87%E5%B7%A5%E4%BD%9C%E5%9D%8A%E6%88%AA%E6%AD%A2%E6%97%A5%E4%B8%80%E6%AC%A1%E7%9C%8B-%E6%9C%80%E9%AB%98%E8%A3%9C%E5%8A%A9-2-000-%E8%90%AC/" target="_blank" rel="noopener noreferrer">原文</a></cite>
+          </blockquote>
+        </article>
+
+        <article class="pain-card" id="pain-eligibility">
+          <h3>資格條文看不懂</h3>
+          <blockquote class="pain-quote">「自籌款是否應在二佰萬以內？」
+            <cite>經濟部 SBIR 官網「常見問題」· <a href="https://sbir.sme.gov.tw/sbir/faq" target="_blank" rel="noopener noreferrer">原文</a></cite>
+          </blockquote>
+        </article>
+
+        <article class="pain-card" id="pain-stack">
+          <h3>不知道可以一起用</h3>
+          <blockquote class="pain-quote">「合計得抵減總額以不超過當年度應納營利事業所得稅額百分之五十為限。」
+            <cite>全國法規資料庫 · 產業創新條例第 10 條之 1 · <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=10-1&amp;pcode=J0040051" target="_blank" rel="noopener noreferrer">原文</a></cite>
+          </blockquote>
+        </article>
+
+        <article class="pain-card" id="pain-source">
+          <h3>找不到官方網頁</h3>
+          <blockquote class="pain-quote">「搜尋結果會把補助、貸款、利息補貼、投資、課程與顧問服務混在一起」
+            <cite>Indexia〈政府補助怎麼查 2026〉· <a href="https://indexiahq.com/2026-government-grant-search-guide/" target="_blank" rel="noopener noreferrer">原文</a></cite>
+          </blockquote>
+        </article>
+      </div>
+
+      <section class="llm-compare" id="vs-llm" aria-labelledby="llm-title">
+        <h2 id="llm-title">跟直接問 AI 有什麼不同</h2>
+        <p class="llm-note">不比較正確率，也不虛構 AI 的數據。下面只寫這個資料庫實際做的事。</p>
+        <div class="llm-grid">
+          <article class="llm-card">
+            <h3>官方網頁＋核對日期</h3>
+            <p>每筆都附官方網頁連結，並標示「最後核對官方原文」的日期。本頁 17 筆台灣計畫都是 2026-11-28。</p>
+          </article>
+          <article class="llm-card">
+            <h3>用你的條件逐條對資格</h3>
+            <p>用你選的產業和公司規模，對資格逐條標出符合、不符，或還要再確認。條件不夠判斷的，一律標需確認。</p>
+          </article>
+          <article class="llm-card">
+            <h3>同一個案能不能一起用</h3>
+            <p>只看資料裡已經寫明的規定（例如不可重複抵減、須扣除已領補助）。沒寫明的就標「需確認」，不猜。</p>
+          </article>
+          <article class="llm-card">
+            <h3>新計畫與截止日主動提醒 <span class="tag-plan">規劃中</span></h3>
+            <p>這項還沒做，不是已上線功能。本頁可先看資料裡已經寫明的截止日。</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#calc">免費試算：我可能符合幾筆？</a>
+      </div>
+      <p class="hero-note">試算免費、不用註冊、不收任何資料。付費選項只在試算結果之後出現。</p>
+    </div>
+  </header>
+
+  <section class="calc-sec" id="calc">
+    <div class="wrap">
+      <p class="sec-kicker">免費互動試算</p>
+      <h2>選產業、規模，立刻看結果</h2>
+      <p class="sec-lead">結果從 17 筆已核對官方網頁的台灣計畫即時計算。每筆最後核對官方原文：2026-11-28。試算基準日 <span id="asof">—</span>。這不是全部補助，「可能符合」不等於已經合格。</p>
+      <form class="calc-form calc-form-tw" id="calc-form">
+        <label>產業<select id="sel-sector" required></select></label>
+        <label>公司規模<select id="sel-size" required></select></label>
+        <button type="submit" class="btn btn-navy" id="calc-btn">立即試算</button>
+      </form>
+      <p class="calc-hint">本頁只列台灣計畫。產業依台灣資料筆數排列，沒有台灣資料的類別不顯示。公司規模沒有單獨欄位，是看書寫有沒有限中小企業。</p>
+      <p class="err" id="calc-error" hidden></p>
+      <div class="result-box" id="result-box" hidden></div>
+    </div>
+  </section>
+
+  <div id="unlock-mount"></div>
+
+  <section class="faq-sec" id="faq">
+    <div class="wrap">
+      <p class="sec-kicker">常見問題</p>
+      <h2>示範範圍與合規說明</h2>
+      <div class="faq-list">
+        <details class="faq"><summary>這是正式結帳嗎？會扣款嗎？</summary><p>不是。這是靜態示範，沒有帳戶系統，也沒有信用卡欄位，不會向任何支付機構送出資料，也不會扣款。</p></details>
+        <details class="faq"><summary>試算的數字從哪裡來？</summary><p>全部來自 2026-11-28 匯出資料中的 17 筆台灣計畫，每筆都附官方網頁與「最後核對官方原文」的日期。金額區間只讀「金額」欄裡明寫的單案上限，以新台幣加總。資料裡沒有的會顯示「未載明」或「資料庫未載明」，不會補編。</p></details>
+        <details class="faq"><summary>「最後核對官方原文」是什麼意思？</summary><p>是我們最後一次打開該筆計畫官方網頁核對內容的日期，不是另外編的。本版 17 筆都是 2026-11-28，因為資料是在那天核對完後匯出的。</p></details>
+        <details class="faq"><summary>「能不能一起用」是怎麼判斷的？</summary><p>只使用資料裡金額或風險註記已明寫的規定（例如「不得與產創條例第10條等重複抵減」「同一支出若領政府補助須扣除」「合併其他抵減≤50%」）。沒寫明的組合一律顯示「需確認」，不依常理推測。</p></details>
+        <details class="faq"><summary>公司規模是怎麼判斷的？</summary><p>資料裡沒有單獨的規模欄，所以依「資格摘要」文字判斷：寫有中小企業或小型企業字樣的計畫，視為限中小企業。選「大型企業」會排除這些計畫；實際資格仍以官方公告為準。逐條比對時，只有這項規模條件能標「符合」或「不符」，其餘條款標「需確認」。</p></details>
+        <details class="faq"><summary>現在怎麼收費？會保證通過嗎？</summary><p>示範商品是核准前收取的固定價格，價格待定（不以新台幣以外的幣別標價，也不自行換算）。不以核准、撥款或抵減金額為條件。這不是全程代寫，費用不從補助款支付，也不保證通過，更不能代替你上場面試或簡報。送件與申報須由你自行向主管機關提出。</p></details>
+        <details class="faq"><summary>這是法律或稅務意見嗎？</summary><p>不是。報告只供參考，不構成法律、稅務、會計、投資或財務建議，也不保證任何補助、稅抵免、融資或合約會被核准，並以官方網址最新公告為準。</p></details>
+        <details class="faq"><summary>賣方是誰？</summary><p>賣方為【台灣公司名稱】（名稱待補）。此示範不代表已開放正式銷售。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div class="wrap">
+      <p>GrantStack Radar · DEMO v6 · 非正式網站。先服務台灣計畫。不是法律或稅務意見，也不保證核准。最後核對官方原文：2026-11-28。</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
