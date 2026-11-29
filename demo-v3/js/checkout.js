@@ -23,7 +23,7 @@ function summary() {
       <dt>地區</dt><dd>${esc(labelOf(regionOptions(db), sel.region, "不限地區"))}</dd>
       <dt>基準日</dt><dd>${esc(asOf)}</dd>
     </dl>
-    <p class="muted">退款：若未在 14 天內交付，全額退款。</p>
+    <p class="muted">退款條款草案，待確認。草案曾建議「若未在 14 天內交付則全額退款」；此條尚未核准，不是現在的承諾。</p>
     <p class="muted"><a href="index.html#calc">← 回到免費試算</a></p>`;
 }
 

@@ -76,7 +76,7 @@ function mountUnlock(sel) {
         <p class="sec-lead">以上是免費的。想看全部 ${$("out-count").textContent} 筆與完整資格／風險標示，可選下列固定價格商品。以下點擊走「模擬付款」，沒有任何卡號欄位，不會扣款。</p>
         <div class="price-grid">${card(PRODUCTS.eligibility_990, false)}${card(PRODUCTS.prep_4900, true)}</div>
         <p class="fee-note">兩項都是固定價格，不以核准、撥款或抵減金額為條件，也不是成功費。</p>
-        <p class="fee-note">退款：若未在 14 天內交付，全額退款。</p>
+        <p class="fee-note">退款條款草案，待確認。草案曾建議「若未在 14 天內交付則全額退款」；此條尚未核准，不是現在的承諾。</p>
         <p class="sim-note">此為示範：點擊後只會進入模擬付款頁，不會向任何支付機構送出資料。</p>
       </div>
     </section>`;
