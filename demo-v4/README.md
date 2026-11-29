@@ -1,12 +1,14 @@
 # GrantStack Radar — demo v4 (static)
 
-Pain-first, value-first flow at `grantstack-radar/demo-v4/`, rebuilt from a competitor teardown
-(Instrumentl, GrantStation, Candid, GrantForward, OpenGrants, Grantable, Fundsprout, Grune, 補助金ポータル, WISELOOP).
+Preview for GitHub Pages at `grantstack-radar/demo-v4/`. Do not overwrite demo-v3 or the main site.
 
-1. Hero: pain headline + free CTA only; live preview card computed from data/programs.json.
-2. Four pain points with verbatim cited public sources + live database stats.
-3. Free wizard (sector / region / size / funding type) -> found N, fit labels with reasons, stacking lanes, all rows free.
-4. Paid options render only after a result; buttons open a demo dialog. No payment code, no card fields, no accounts.
+1. Four sourced pain points on the first screen (missed deadlines, eligibility wording, stacking, official source text).
+2. Comparison with asking an LLM, still on the first screen. Unbuilt items are labeled 規劃中.
+3. Free interactive estimate from `data/programs.json` (41 verified programs). Results add official URL, `source_verified_date`, clause-by-clause eligibility, and stacking notes only from explicit database text.
+4. Unlock / payment options appear only after a result is shown (simulated payment, no card fields, no charge).
 
-Every page: DEMO banner + `<meta name="robots" content="noindex,nofollow">`. Serve over HTTP (ES modules).
-`?asof=YYYY-MM-DD` overrides the calculation date; `?run=1` renders the default result on load (testing).
+- No backend, no accounts, no real payment, no card fields.
+- Every page has a DEMO banner and `<meta name="robots" content="noindex,nofollow">`.
+- Open over HTTP (not `file://`); scripts are ES modules.
+- `?asof=YYYY-MM-DD` overrides the calculation date (used for testing).
+- Refund wording is a draft pending confirmation.

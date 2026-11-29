@@ -4,190 +4,145 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="description" content="GrantStack Radar 示範 v4：先看產業痛點，再免費試算台美補助與稅抵免疊加。DEMO，不收費、不是正式網站。">
-  <title>GrantStack Radar — 示範 v4｜台美補助疊加免費試算</title>
+  <meta name="description" content="GrantStack Radar 示範 v4：補助能不能領、能不能疊加，要對官方原文。免費試算後再決定是否解鎖。不會扣款，不是正式網站。">
+  <title>GrantStack Radar — 示範 v4</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="landing">
   <div id="demo-banner" class="demo-banner" role="status">
-    <strong>DEMO 示範頁</strong>：不收費、未接任何金流、沒有帳戶系統。這不是正式網站。
+    DEMO — 不會扣款、未接真金流，這不是正式結帳。<span>僅供示範。</span>
   </div>
 
-  <nav class="nav">
-    <div class="wrap nav-in">
-      <a class="brand" href="./">
-        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0b1f3a"/><path d="M8 22 L14 15 L18 19 L25 10" stroke="#34d399" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="10" r="2.6" fill="#34d399"/></svg></span>
-        GrantStack <em>Radar</em>
+  <nav class="site-nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#12233a"></rect>
+          <circle cx="16" cy="16" r="9.5" stroke="#d4a44a" stroke-width="1.25" fill="none" opacity="0.35"></circle>
+          <circle cx="16" cy="16" r="6" stroke="#d4a44a" stroke-width="1.25" fill="none" opacity="0.7"></circle>
+          <circle cx="16" cy="16" r="2.2" fill="#d4a44a"></circle>
+          <path d="M16 16 L24.5 8.5" stroke="#d4a44a" stroke-width="1.25" stroke-linecap="round" fill="none"></path>
+        </svg>
+        <span class="brand-name">GrantStack <small>Radar</small></span>
       </a>
       <div class="nav-links">
-        <a href="#pain">產業痛點</a>
-        <a href="#try">免費試算</a>
-        <a href="#how">運作方式</a>
-        <a href="#compare">市場比較</a>
-        <a href="#faq">常見問題</a>
+        <a class="nav-hide" href="#pain">痛點</a>
+        <a class="nav-hide" href="#vs-llm">與語言模型的不同</a>
+        <a class="nav-hide" href="#calc">免費試算</a>
+        <a class="nav-hide" href="#faq">常見問題</a>
+        <a class="btn btn-gold" href="#calc">免費試算</a>
       </div>
-      <a class="btn btn-primary btn-sm" href="#try">免費試算</a>
     </div>
   </nav>
 
-  <!-- HERO: pain-first headline, free CTA only (pattern: Instrumentl / Grune / WISELOOP) -->
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">台灣 × 美國 · 政府補助 ＋ 稅抵免 ＋ 企業 ESG 預算</p>
-        <h1>補助一直都在。<br><span class="hl">你只是找不到、<br>算不清、來不及。</span></h1>
-        <p class="lede">台灣經濟部、美國聯邦與州政府的計畫分散在不同網站、不同格式、不同截止日。GrantStack 把它們放進同一張表，30 秒告訴你：哪些可能適用、哪些要先確認、哪些快截止，以及可以怎麼疊加。</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="#try">30 秒免費試算 →</a>
-          <a class="btn btn-ghost btn-lg" href="#pain">先看痛點與來源</a>
+  <header class="hero pain-hero" id="pain">
+    <div class="wrap">
+      <p class="hero-kicker">台灣 × 美國補助 · 免費試算</p>
+      <h1>補助能不能領、能不能疊加，要對官方原文，不能只問語言模型。</h1>
+
+      <div class="pain-grid">
+        <article class="pain-card" id="pain-deadline">
+          <h3>錯過截止日</h3>
+          <blockquote class="pain-quote">「標示「經費用罄為止」的計畫可能提前截止」
+            <cite>smb.aitw.biz，2026-10-31 查核 · <a href="https://smb.aitw.biz/guides/2026-%E5%B9%B4-11-%E6%9C%88%E8%A3%9C%E5%8A%A9%E6%88%AA%E6%AD%A2%E7%B8%BD%E6%95%B4%E7%90%86-9-%E9%A0%85%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%E8%A3%9C%E5%8A%A9-%E5%85%8D%E8%B2%BB%E8%AA%B2%E7%A8%8B%E8%88%87%E5%B7%A5%E4%BD%9C%E5%9D%8A%E6%88%AA%E6%AD%A2%E6%97%A5%E4%B8%80%E6%AC%A1%E7%9C%8B-%E6%9C%80%E9%AB%98%E8%A3%9C%E5%8A%A9-2-000-%E8%90%AC/" target="_blank" rel="noopener noreferrer">原文</a></cite>
+          </blockquote>
+        </article>
+
+        <article class="pain-card" id="pain-eligibility">
+          <h3>資格條文看不懂</h3>
+          <blockquote class="pain-quote">「請問資本額二佰萬的公司在編列計畫預算時，自籌款是否應在二佰萬以內？」
+            <cite>經濟部 SBIR 官網「常見問題」· <a href="https://sbir.sme.gov.tw/sbir/faq" target="_blank" rel="noopener noreferrer">原文</a></cite>
+          </blockquote>
+        </article>
+
+        <article class="pain-card" id="pain-stack">
+          <h3>不知道可以疊加</h3>
+          <blockquote class="pain-quote">「合併適用前項投資抵減及其他投資抵減時，其當年度合計得抵減總額以不超過當年度應納營利事業所得稅額百分之五十為限。」
+            <cite>全國法規資料庫 · 產業創新條例 §10-1 · <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?flno=10-1&amp;pcode=J0040051" target="_blank" rel="noopener noreferrer">原文</a></cite>
+          </blockquote>
+        </article>
+
+        <article class="pain-card" id="pain-source">
+          <h3>找不到官方原文</h3>
+          <blockquote class="pain-quote">「查「政府補助」最難的不是找不到清單，而是搜尋結果會把補助、貸款、利息補貼、投資、課程與顧問服務混在一起」
+            <cite>Indexia〈政府補助怎麼查 2026〉· <a href="https://indexiahq.com/2026-government-grant-search-guide/" target="_blank" rel="noopener noreferrer">原文</a></cite>
+          </blockquote>
+        </article>
+      </div>
+
+      <section class="llm-compare" id="vs-llm" aria-labelledby="llm-title">
+        <h2 id="llm-title">跟直接問語言模型有什麼不同</h2>
+        <p class="llm-note">不比較正確率，也不虛構語言模型的數據。下面只寫本資料庫實際做的事。</p>
+        <div class="llm-grid">
+          <article class="llm-card">
+            <h3>官方原文＋查核日期</h3>
+            <p>每筆補助附官方原文連結，以及資料庫欄位 <code>source_verified_date</code> 的查核日。本版 41 筆均為 2026-11-28（與資料庫 <code>built</code> 日相同）。</p>
+          </article>
+          <article class="llm-card">
+            <h3>逐條比對資格</h3>
+            <p>拿你填的產業、規模、地區，對資料庫資格摘要逐條標示符合／不符／需確認。條件不足以判斷的，一律標需確認。</p>
+          </article>
+          <article class="llm-card">
+            <h3>同一個案可疊加哪些補助</h3>
+            <p>只使用資料庫已載明的疊加、不可重複或須扣除規定。未載明的組合顯示「需確認」，不推測。</p>
+          </article>
+          <article class="llm-card">
+            <h3>新補助與截止日主動提醒 <span class="tag-plan">規劃中</span></h3>
+            <p>這項尚未實作，不是已上線功能。本頁可先看資料庫已載明的截止日。</p>
+          </article>
         </div>
-        <ul class="trust-row">
-          <li>✓ 不用註冊</li><li>✓ 不收任何資料</li><li>✓ 不需信用卡</li><li>✓ 每筆附官方連結與查證日</li>
-        </ul>
+      </section>
+
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#calc">免費試算：我可能符合幾筆？</a>
       </div>
-      <div class="hero-card" aria-label="即時試算預覽">
-        <div class="hc-top"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="hc-title">即時預覽 · 從資料庫計算</span></div>
-        <div class="hc-q"><span class="chip">AI 算力與半導體</span><span class="chip">台灣＋美國</span><span class="chip">不限規模</span></div>
-        <div class="hc-found">找到 <b id="hc-count">—</b> 筆可能相關的計畫</div>
-        <div id="hc-list" class="hc-list"></div>
-        <p class="hc-foot">資料庫 <span class="js-total">41</span> 筆 · 查證日 2026-11-28 · 試算基準日 <span class="js-asof">—</span></p>
-      </div>
+      <p class="hero-note">試算免費、不用註冊、不收任何資料。付費選項只在試算結果之後出現。</p>
     </div>
   </header>
 
-  <!-- PAIN: real cited sources + live DB stats (pattern: Grune 三痛點 + Instrumentl customer quote) -->
-  <section class="sec" id="pain">
+  <section class="calc-sec" id="calc">
     <div class="wrap">
-      <p class="kicker">為什麼企業總是錯過補助</p>
-      <h2>四個痛點，每一句都有公開來源</h2>
-      <p class="sec-lead">以下引言皆為公開網頁的原文節錄，點連結可自行核對。藍色數字由本頁資料庫即時計算。</p>
-      <div class="pain-grid">
-        <article class="pain">
-          <div class="pain-no">01</div>
-          <h3>資訊分散，照官方分類找不到</h3>
-          <p class="pain-stat" id="st-scatter">—</p>
-          <blockquote>「這個分類是依政策目標排的，企業照著找常常找不到需要的東西。」<cite>鑫判專欄〈2026 中小企業補助與政府資源地圖〉· <a href="https://bamzd.com/policy-sme-resource-map/" target="_blank" rel="noopener noreferrer">原文</a></cite></blockquote>
-          <blockquote lang="en">“Out of 100 grants, there were only two that were viable.”<cite>NYU Langone 補助人員，刊於 Instrumentl 客戶證言（美國）· <a href="https://www.instrumentl.com/pricing" target="_blank" rel="noopener noreferrer">原文</a></cite></blockquote>
-        </article>
-        <article class="pain">
-          <div class="pain-no">02</div>
-          <h3>截止日各自不同，發現時已經過了</h3>
-          <p class="pain-stat" id="st-deadline">—</p>
-          <blockquote>「標示「經費用罄為止」的計畫可能提前截止」<cite>中小企業補助攻略〈2026 年 11 月補助截止總整理〉· <a href="https://smb.aitw.biz/guides/2026-%E5%B9%B4-11-%E6%9C%88%E8%A3%9C%E5%8A%A9%E6%88%AA%E6%AD%A2%E7%B8%BD%E6%95%B4%E7%90%86-9-%E9%A0%85%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%E8%A3%9C%E5%8A%A9-%E5%85%8D%E8%B2%BB%E8%AA%B2%E7%A8%8B%E8%88%87%E5%B7%A5%E4%BD%9C%E5%9D%8A%E6%88%AA%E6%AD%A2%E6%97%A5%E4%B8%80%E6%AC%A1%E7%9C%8B-%E6%9C%80%E9%AB%98%E8%A3%9C%E5%8A%A9-2-000-%E8%90%AC/" target="_blank" rel="noopener noreferrer">原文</a></cite></blockquote>
-        </article>
-        <article class="pain">
-          <div class="pain-no">03</div>
-          <h3>資格與自籌款，讀了也不確定</h3>
-          <p class="pain-stat" id="st-cofund">—</p>
-          <blockquote>「請問資本額二佰萬的公司在編列計畫預算時，自籌款是否應在二佰萬以內？」<cite>經濟部 SBIR 官網「常見問題」申請者提問 · <a href="https://sbir.sme.gov.tw/sbir/faq" target="_blank" rel="noopener noreferrer">原文</a></cite></blockquote>
-          <blockquote>「有 5 項資源企業不能自己申請，只能透過公協會、商圈組織、法人或地方政府提案」<cite>鑫判專欄〈2026 中小企業補助與政府資源地圖〉· <a href="https://bamzd.com/policy-sme-resource-map/" target="_blank" rel="noopener noreferrer">原文</a></cite></blockquote>
-        </article>
-        <article class="pain">
-          <div class="pain-no">04</div>
-          <h3>找顧問：費用不透明、品質難判斷</h3>
-          <p class="pain-stat">台灣代寫行情：<b>「一萬起跳到20萬」</b></p>
-          <blockquote>「有不肖業者誆稱可代為申請補助計畫並向企業收取高額費用，造成業者的困擾。」<cite>經濟部中小企業處新聞稿，2020-05-04 · <a href="https://www.sme.gov.tw/article-tw-2815-5268" target="_blank" rel="noopener noreferrer">原文</a></cite></blockquote>
-          <blockquote>「一萬起跳到20萬」<cite>PTT toberich 板推文，2014-12-04（行情說明）· <a href="https://www.ptt.cc/bbs/toberich/M.1417664500.A.27E.html" target="_blank" rel="noopener noreferrer">原文</a></cite></blockquote>
-        </article>
-      </div>
+      <p class="sec-kicker">免費互動試算</p>
+      <h2>選產業、規模、地區，立刻看結果</h2>
+      <p class="sec-lead">結果直接從 41 筆已查證的台美補助資料庫即時計算（查核日取自資料庫欄位 source_verified_date；本版均為 2026-11-28，與 built 日相同。試算基準日 <span id="asof">—</span>）。這不是完整清單，「可能符合」不等於符合資格。</p>
+      <form class="calc-form" id="calc-form">
+        <label>產業<select id="sel-sector" required></select></label>
+        <label>公司規模<select id="sel-size" required></select></label>
+        <label>地區<select id="sel-region" required></select></label>
+        <button type="submit" class="btn btn-navy" id="calc-btn">立即試算</button>
+      </form>
+      <p class="calc-hint">選項值來自資料庫欄位（產業＝sector_id、地區＝jurisdiction）。資料庫沒有「公司規模」欄位，規模條件依資格摘要文字判斷。</p>
+      <p class="err" id="calc-error" hidden></p>
+      <div class="result-box" id="result-box" hidden></div>
     </div>
   </section>
 
-  <!-- FREE TRY: wizard -> found N -> reasons per program (pattern: Instrumentl Match Insights, Grantable fit labels, Grune 理由つき) -->
-  <section class="sec sec-tint" id="try">
+  <div id="unlock-mount"></div>
+
+  <section class="faq-sec" id="faq">
     <div class="wrap">
-      <p class="kicker">免費試算 · 不用註冊</p>
-      <h2>三個問題，看你可能適用哪些補助</h2>
-      <p class="sec-lead">結果直接從 <span class="js-total">41</span> 筆已查證的台美計畫資料庫計算（查證日 2026-11-28），每筆附「為什麼相關、要注意什麼」。這不是完整清單，「可能相關」不等於符合資格。</p>
-
-      <div class="wizard" id="wizard">
-        <div class="step">
-          <div class="step-h"><span class="step-n">1</span>你的產業</div>
-          <div class="chips" id="q-sector" role="radiogroup"></div>
-        </div>
-        <div class="step">
-          <div class="step-h"><span class="step-n">2</span>想在哪裡申請</div>
-          <div class="chips" id="q-region" role="radiogroup"></div>
-        </div>
-        <div class="step">
-          <div class="step-h"><span class="step-n">3</span>公司規模</div>
-          <div class="chips" id="q-size" role="radiogroup"></div>
-        </div>
-        <div class="step step-wide">
-          <div class="step-h"><span class="step-n">＋</span>資金類型（可複選）</div>
-          <div class="chips" id="q-type"></div>
-        </div>
-        <button class="btn btn-primary btn-lg btn-block" id="run" type="button">看我的免費結果</button>
-      </div>
-
-      <div id="result" hidden></div>
-    </div>
-  </section>
-
-  <!-- Paid options appear ONLY after a result is shown (rendered by js/app.js) -->
-  <div id="after-result"></div>
-
-  <!-- HOW: 3 steps (pattern: Grune 3ステップ / WISELOOP 流程) -->
-  <section class="sec" id="how">
-    <div class="wrap">
-      <p class="kicker">運作方式</p>
-      <h2>從「不知道有什麼」到「知道先申請哪個」</h2>
-      <div class="how-grid">
-        <div class="how"><div class="how-n">1</div><h3>免費試算</h3><p>選產業、地區、規模，立刻看到可能相關的台美計畫、截止日與要注意的條件。</p></div>
-        <div class="how"><div class="how-n">2</div><h3>疊加路徑</h3><p>把現金補助、稅抵免、貸款與採購放在同一條時間線，看哪些能並用、哪些會互相扣減。</p></div>
-        <div class="how"><div class="how-n">3</div><h3>人工把關</h3><p>需要深入時，由人逐條核對官方須知。送件由企業自己提出；我們不代簽、不保證核准。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPARE: by-hand vs consultant vs subscription vs us (pattern: Grantable "Prospecting by hand" contrast) -->
-  <section class="sec sec-tint" id="compare">
-    <div class="wrap">
-      <p class="kicker">市場比較</p>
-      <h2>同樣找補助，市場上現在怎麼收費</h2>
-      <p class="sec-lead">價格取自各家公開頁面（2026-11-29 讀取），點連結核對。GrantStack 欄位為示範規劃。</p>
-      <div class="table-wrap">
-        <table class="cmp">
-          <thead><tr><th></th><th>自己找</th><th>台灣代寫顧問</th><th>美國訂閱平台</th><th class="us">GrantStack（示範）</th></tr></thead>
-          <tbody>
-            <tr><th>費用</th><td>免費，但耗時</td><td>「一萬起跳到20萬」<a class="src" href="https://www.ptt.cc/bbs/toberich/M.1417664500.A.27E.html" target="_blank" rel="noopener noreferrer">PTT</a></td><td>Instrumentl US$299/月起<a class="src" href="https://www.instrumentl.com/pricing" target="_blank" rel="noopener noreferrer">官網</a><br>Candid US$219/月<a class="src" href="https://candid.org/pricing/" target="_blank" rel="noopener noreferrer">官網</a><br>GrantStation US$199/年<a class="src" href="https://grantstation.com/product/grantstation-membership" target="_blank" rel="noopener noreferrer">官網</a></td><td class="us">試算免費；深度報告為固定價格【假設】</td></tr>
-            <tr><th>台灣＋美國同一張表</th><td>✕ 自己整理</td><td>多數只做台灣</td><td>以美國為主</td><td class="us">✓</td></tr>
-            <tr><th>補助＋稅抵免疊加</th><td>✕</td><td>視顧問而定</td><td>以補助搜尋為主</td><td class="us">✓ 分道呈現</td></tr>
-            <tr><th>付錢前先看到結果</th><td>—</td><td>多為先洽談</td><td>試用期（部分需信用卡）</td><td class="us">✓ 不註冊即可看</td></tr>
-            <tr><th>每筆附官方連結＋查證日</th><td>—</td><td>視顧問而定</td><td>附連結</td><td class="us">✓</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="faq">
-    <div class="wrap narrow">
-      <p class="kicker">常見問題</p>
+      <p class="sec-kicker">常見問題</p>
       <h2>示範範圍與合規說明</h2>
-      <details><summary>這頁會收費嗎？</summary><p>不會。這是靜態示範頁，沒有帳戶系統、沒有信用卡欄位、沒有接任何支付服務，不會向任何人收費。</p></details>
-      <details><summary>試算的數字從哪裡來？</summary><p>全部來自 2026-11-28 匯出的 41 筆已查證資料庫，每筆附官方連結與查證日。金額只讀「金額」欄位明寫的單案上限，NT$ 與 US$ 分開加總、不換算。資料庫沒有的欄位會顯示「資料庫未載明」，不會補編。</p></details>
-      <details><summary>「條件相符」「需確認條件」「即將截止」怎麼判斷？</summary><p>只依資料庫欄位：資格文字含 SBA／SBIR／STTR／中小企業／小型企業者視為限中小企業；自備款欄位以「自籌」開頭者標示需自籌；30 天內截止者標示即將截止。實際資格以官方須知為準。</p></details>
-      <details><summary>企業 ESG 預算那一道是真的嗎？</summary><p>還不是。資料庫目前只收錄政府補助、稅抵免、貸款與採購。ESG 預算那一道是【假設】的規劃示意，正式版需另行建立企業端資料，並由人工媒合。</p></details>
-      <details><summary>能保證拿到補助嗎？這是法律或稅務意見嗎？</summary><p>不能，也不是。本頁僅供資訊參考，不構成法律、稅務、會計、投資或財務建議，也不保證任何補助、稅抵免、融資或合約會被核准。送件與申報須由企業自行向主管機關提出。</p></details>
-      <details><summary>有成功費或依核准金額抽成嗎？</summary><p>規劃為固定價格，不以核准、撥款或抵減金額為條件。此類費用不得列為美國聯邦補助的可報銷成本（參照 2 CFR § 200.459）；美國聯邦採購合約不得以或有費用聘人爭取（參照 FAR 52.203-5）。</p></details>
+      <div class="faq-list">
+        <details class="faq"><summary>這是正式結帳嗎？會扣款嗎？</summary><p>不是。這是靜態示範，沒有帳戶系統，也沒有信用卡欄位，不會向任何支付機構送出資料，也不會扣款。</p></details>
+        <details class="faq"><summary>試算的數字從哪裡來？</summary><p>全部來自 2026-11-28 匯出的 41 筆已查證資料庫，每筆都附官方來源與查核日。金額區間只讀「金額」欄位明寫的單案上限，NT$ 與 US$ 分開加總，不換算。資料庫沒有的欄位會顯示「資料庫未載明」，不會補編。</p></details>
+        <details class="faq"><summary>查核日期從哪裡來？</summary><p>來自資料庫每筆計畫的 source_verified_date 欄位，不是另外編的日期。本版 41 筆均為 2026-11-28，與資料庫根欄位 built 相同，因為資料庫是在該日完成查核後匯出。</p></details>
+        <details class="faq"><summary>疊加是怎麼判斷的？</summary><p>只使用資料庫金額欄或風險註記中已明載的疊加、不可重複或須扣除規定（例如「不得與產創條例第10條等重複抵減」「同一支出若領政府補助須扣除」「合併其他抵減≤50%」）。資料庫未載明的組合一律顯示「需確認」，不依常理推測。</p></details>
+        <details class="faq"><summary>公司規模是怎麼判斷的？</summary><p>資料庫沒有結構化的規模欄位，所以依「資格摘要」文字判斷：寫有 SBA、SBIR、STTR、中小企業或小型企業字樣的計畫，視為限中小企業。選「大型企業」會排除這些計畫；實際資格仍以官方公告為準。逐條比對時，只有這項規模條件能標「符合」或「不符」，其餘條款標「需確認」。</p></details>
+        <details class="faq"><summary>有沒有成功費或依核准金額抽成？</summary><p>沒有。費用為固定價格，不以核准、撥款或抵減金額為條件，也不是成功費。</p></details>
+        <details class="faq"><summary>能保證拿到補助嗎？這是法律或稅務意見嗎？</summary><p>不能，也不是。報告僅供資訊參考，不構成法律、稅務、會計、投資或財務建議，也不保證任何補助、稅抵免、融資或合約會被核准。本服務不是代為準備或簽署美國稅務申報（參照 Treasury Circular 230）。送件與申報須由客戶自行向主管機關提出，並以官方網址最新公告為準。</p></details>
+        <details class="faq"><summary>這些費用可以列入美國聯邦獎助成本，或用來抽成聯邦合約嗎？</summary><p>不行。此類固定費用不得列為美國聯邦補助的可報銷成本，也不得以聯邦補助款支付（參照 2 CFR § 200.459）。就美國聯邦採購合約，不得以或有費用聘人爭取或取得合約（參照 FAR 52.203-5）。</p></details>
+        <details class="faq"><summary>賣方是誰？</summary><p>賣方為【台灣公司名稱】（名稱待補）。此示範不代表已開放正式銷售。</p></details>
+      </div>
     </div>
   </section>
 
-  <footer class="foot">
-    <div class="wrap">GrantStack Radar · DEMO v4 · 非正式網站 · 不是法律或稅務意見，也不保證核准。資料查證日 2026-11-28。</div>
+  <footer class="site">
+    <div class="wrap">
+      <p>GrantStack Radar · DEMO v4 · 非正式網站。不是法律或稅務意見，也不保證核准。查核日依據：資料庫欄位 source_verified_date（本版均為 2026-11-28，與 built 日相同）。</p>
+    </div>
   </footer>
-
-  <dialog id="demo-dialog">
-    <h3>這是示範頁</h3>
-    <p>目前尚未開放購買或預約，不會收費，也不會收集任何資料。</p>
-    <p class="muted">正式上線前，定價與交付方式仍待確認。</p>
-    <button class="btn btn-primary" id="dlg-close" type="button">知道了</button>
-  </dialog>
 
   <script type="module" src="js/app.js"></script>
 </body>
